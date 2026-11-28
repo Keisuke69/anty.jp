@@ -10,6 +10,11 @@
       "source": "/business/handmade",
       "destination": "/business/accessory/",
       "permanent": true
+    },
+    {
+      "source": "/business/handmade/",
+      "destination": "/business/accessory/",
+      "permanent": true
     }
   ]
 }

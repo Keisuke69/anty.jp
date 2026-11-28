@@ -103,7 +103,9 @@ const enableAnalytics = import.meta.env.PROD && Boolean(site.gaId);
           }
           gtag("js", new Date());
           gtag("config", gaId);
-          if (gaEvent) gtag("event", gaEvent);
+          // 再読み込みや「戻る」での再表示では数えない（送信完了ページの二重計上を避ける）
+          const nav = performance.getEntriesByType("navigation")[0];
+          if (gaEvent && (!nav || nav.type === "navigate")) gtag("event", gaEvent);
         </script>
       )
     }
