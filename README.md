@@ -73,6 +73,7 @@ pnpm preview # dist/ をローカルで配信して確認する
 - 色、余白、フォントは `src/styles/globals.css` の `:root` にまとめてあります。ページごとのスタイルは `src/styles/*.module.css`、コンポーネントのスタイルは `src/components/*.module.css` です（CSS Modules）。
 - 本文に載せる写真とロゴは `src/assets/` に置き、`astro:assets` の `<Image>` で読み込みます。ビルド時に WebP へ変換し、画面幅に合わせた大きさ（srcset）を書き出します。`widths` と `sizes` は表示幅に合わせて決めているので、写真の表示幅を変えるときは一緒に直してください。
 - `public/images/` に置くのは、URLを固定したい画像だけです（OG画像の `og-image.jpg` `og-image-technology.jpg` と、構造化データの `logo` が絶対URLで参照する `logo-anty.png`）。
+- ファビコンは `public/` の `favicon.ico` `favicon.svg` `apple-touch-icon.png` と、`manifest.webmanifest` が参照する `icon-192.png` `icon-512.png` です。差し替えるときは同じファイル名で上書きします。
 - ページを増やすときは `src/pages/<パス>.astro` を作ります。サイトマップには自動で載ります。必要なら `src/site-config.ts` の `nav` にも追加してください（ヘッダーのナビはスマートフォンで1行に収めるため4項目にしています。TOPへはロゴから戻れます）。
 - よくあるご質問は各事業ページの `faqs` に書いています。`src/components/Faq.astro` が、同じ配列から表示と `FAQPage` の構造化データの両方を出します。
 

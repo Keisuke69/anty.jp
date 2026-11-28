@@ -55,7 +55,11 @@ const ogImage = new URL(ogImagePath, site.url).href;
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<link rel="icon" href="/favicon.ico" />
+{/* ファビコン。SVG を使えるブラウザは SVG、それ以外は ICO を選ぶ（sizes を付けないと Chrome が ICO を優先する） */}
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
