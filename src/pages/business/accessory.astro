@@ -14,7 +14,7 @@ import photoBooth from "../../assets/photo-booth.jpg";
 
 const biz = businesses.accessory;
 const description =
-  "Antyのハンドメイドアクセサリー。アンティーク調の他にないデザインで、右左で違うアシンメトリーなピアス・イヤリング、ネックレスをお作りしております。金属アレルギーの方向けのチタン・樹脂・14kgfの金具もご用意しております。";
+  "Antyのハンドメイドアクセサリー。アンティーク調の他にないデザインで、右左で形の違うアシンメトリーなピアス・イヤリング、ネックレスをつくっています。金属アレルギーの方向けに、チタン・樹脂・14kgfの金具も選べます。";
 const materialsGuide = "/journal/metal-allergy-earring-materials/";
 
 // テクノロジー事業ページと同じ形式のService。Organization は Base.astro の @id を参照する
@@ -38,17 +38,17 @@ const serviceJsonLd = {
 const faqs = [
   {
     q: "金属アレルギーがあっても身に付けられますか。",
-    a: "金具はサージカルステンレス、16kgp、本ロジウムコーティングを基本に、金属アレルギーの方向けにチタン、樹脂のピアス・イヤリング、14kgfもご用意しております。すべての方に反応が出ないことをお約束するものではございませんので、素材をご確認のうえお選び下さい。",
+    a: "金具はサージカルステンレス、16kgp、本ロジウムコーティングが基本です。金属アレルギーの方向けに、チタン、樹脂のピアス・イヤリング、14kgfも選べます。ただ、反応の出方には個人差があり、誰にでも出ないとは言い切れません。素材を確かめて選んでください。",
     link: { href: materialsGuide, label: "金具の素材の違いについて →" },
   },
   {
     q: "金具をピアスからイヤリングなどに変更できますか。",
-    a: "金具の変更のご相談を承っております。公式オンラインストアよりお気軽にご連絡下さい。",
+    a: "金具の変更は、相談を受け付けています。公式オンラインストアからご連絡ください。",
     link: { href: site.store.url, label: `${site.store.name} ↗`, external: true },
   },
   {
     q: "実物を見て選ぶことはできますか。",
-    a: "イベント出展やポップアップストアで、大きさや軽さを直接お手に取ってご覧頂けます。出展の予定はInstagramでお知らせしております。",
+    a: "イベントやポップアップストアで、手に取って大きさや軽さを確かめられます。出展の予定はInstagramでお知らせします。",
     link: {
       href: site.instagram.url,
       label: `Instagram ${site.instagram.handle} ↗`,
@@ -57,11 +57,11 @@ const faqs = [
   },
   {
     q: "どこで購入できますか。",
-    a: `公式オンラインストア（${site.store.domainLabel}）のほか、${site.shops.map((shop) => shop.name).join("、")}でもご覧頂けます。`,
+    a: `公式オンラインストア（${site.store.domainLabel}）のほか、${site.shops.map((shop) => shop.name).join("、")}にも出品しています。`,
   },
   {
     q: "店舗での取り扱いや、イベントへの出展を相談できますか。",
-    a: "店舗でのお取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談を承っております。お問い合わせフォームよりご連絡下さい。",
+    a: "店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸の相談を受け付けています。お問い合わせフォームからご連絡ください。",
     link: { href: biz.contactPath, label: `${biz.contactLabel} →` },
   },
 ];
@@ -83,18 +83,18 @@ const faqs = [
   <PageHeader
     eyebrow="Handmade accessory"
     title={biz.name}
-    lead="「誰とも被らない自分を輝かせたい時のアンティーク調アクセサリー」をコンセプトに、パールやクリスタルを使用した右左で違うアシンメトリーなデザインの耳飾り等を制作しております。インポートのボタンを使用したブローチやヘアアクセサリー、ネックレス、ブレスレット等もご用意しております。"
+    lead="コンセプトは「誰とも被らない自分を輝かせたい時のアンティーク調アクセサリー」。パールやクリスタルを使い、右左で形の違うアシンメトリーな耳飾りをつくっています。インポートのボタンを使ったブローチやヘアアクセサリー、ネックレス、ブレスレットもあります。"
   />
 
   <section class={styles.photoBand}>
     <div class="container">
-      <div class="frame">
-        {/* sizes は額縁の内側の表示幅（最大で約1110px）。表示幅を変えるときは widths と一緒に直す */}
+      <div class={`frame ${styles.photoFrame}`}>
+        {/* sizes は額の幅（最大640px）に合わせている。表示幅を変えるときは widths と一緒に直す */}
         <Image
           src={photoCardsFour}
           alt="同じ形のアシンメトリーな耳飾りを、シルバー・黒・ゴールド・パールの四色で並べた台紙"
-          widths={[640, 960, 1280, 1600]}
-          sizes="(max-width: 1279px) 100vw, 1112px"
+          widths={[480, 640, 960, 1280]}
+          sizes="(max-width: 720px) 100vw, 640px"
           quality={70}
           class={styles.photoWide}
           loading="eager"
@@ -114,19 +114,19 @@ const faqs = [
         <ol class={styles.momentList}>
           <li>
             <span class={styles.momentNo}>I</span>
-            <span class={styles.momentText}>アクセサリーを選んで頂く時に。</span>
+            <span class={styles.momentText}>アクセサリーを選ぶ時に。</span>
           </li>
           <li>
             <span class={styles.momentNo}>II</span>
-            <span class={styles.momentText}>開封して頂く時に。</span>
+            <span class={styles.momentText}>包みを開ける時に。</span>
           </li>
           <li>
             <span class={styles.momentNo}>III</span>
-            <span class={styles.momentText}>身に付けて頂く時に。</span>
+            <span class={styles.momentText}>身に付ける時に。</span>
           </li>
         </ol>
         <p class={styles.conceptClose}>
-          少しでも明るく華やかな気持ちになって頂けるように、心を込めて一点一点丁寧にお作りしております。
+          その三つの時に、明るく華やかな気持ちになれるように。一点ずつ、手でつくっています。
         </p>
       </div>
     </div>
@@ -138,7 +138,7 @@ const faqs = [
         <span class="eyebrow">Works</span>
         <h2 class="sectionTitle sectionTitle--lg">作品のこと</h2>
         <p class="sectionLead">
-          作品の一部をご紹介しております。在庫は公式オンラインストアをご覧下さい。
+          作品の一部を紹介します。在庫は公式オンラインストアでご覧ください。
         </p>
       </div>
 
@@ -148,7 +148,7 @@ const faqs = [
             <span class="noLabel">No. 01</span>
             <h3 class={styles.workTitle}>透かしと、粒の輪</h3>
             <p class={styles.workBody}>
-              古い金具の意匠から起こした透かしの飾りを片方に、金の粒を留めた輪をもう片方にあしらった耳飾りです。下がりの雫だけ色を揃えて、右左の形の違いを対として楽しんで頂けるようにお作りしております。シルバー、ゴールド、白い雫の三通りをご用意しております。装飾は多めですが、軽く身に付けて頂けます。
+              片方は、古い金具の意匠から起こした透かしの飾り。もう片方は、金の粒を留めた輪。下がりの雫だけ色を揃えて、形の違う右左が一組に見えるようにしました。シルバー、ゴールド、白い雫の三色があります。飾りは多めですが、着けると軽い耳飾りです。
             </p>
           </div>
           <div class="frame frame--soft">
@@ -177,7 +177,7 @@ const faqs = [
             <span class="noLabel">No. 02</span>
             <h3 class={styles.workTitle}>金の花座と、コットンパール</h3>
             <p class={styles.workBody}>
-              大ぶりに見えて、実際にはとても軽い一組です。コットンパールを金の花座に据え、片方は月と雫、もう片方は細い鎖を長く垂らしております。フォーマルなシーンで身に付けて頂ける華やかさと、一日身に付けて頂ける軽さの両方を目指してお作りしております。
+              大ぶりに見えて、とても軽い一組です。コットンパールを金の花座に据え、片方には月と雫を、もう片方には細い鎖を長く垂らしました。フォーマルな場に合う華やかさと、一日着けていられる軽さの両方を目指しています。
             </p>
           </div>
         </article>
@@ -191,7 +191,7 @@ const faqs = [
         <span class="eyebrow">Materials</span>
         <h2 class="sectionTitle">素材と金具</h2>
         <p class={styles.materialsText}>
-          輝きが長持ちし、アレルギー反応も出にくい素材を選んでおります。金属アレルギーの方向けの金具も種類多数ご用意ございますので、お気軽にご連絡下さい。
+          輝きが長持ちし、アレルギー反応が出にくい素材を選んでいます。金属アレルギーの方向けの金具も揃えています。合う金具が分からない時は、ご相談ください。
         </p>
         <a class={`textLink ${styles.materialsLink}`} href={materialsGuide}>
           <span>金具の素材の違いと選び方 →</span>
@@ -240,7 +240,7 @@ const faqs = [
             <strong class={styles.buyNamePrimary}>{site.store.name} ↗</strong>
             <span class={styles.buyDomain}>{site.store.domainLabel}</span>
             <span class={styles.buyDesc}>
-              在庫のある作品はこちらからご購入頂けます。金具の変更やアレルギー対応のご相談も承っております。
+              在庫のある作品を購入できます。金具の変更や、アレルギー対応の相談もここで受け付けています。
             </span>
           </a>
           {
@@ -277,7 +277,7 @@ const faqs = [
         <span class="eyebrow">Where to meet</span>
         <h2 class="sectionTitle">出会える場所</h2>
         <p class={styles.meetText}>
-          写真では伝わらない大きさや軽さを直接お手に取ってご覧頂けるよう、イベント出展やポップアップストアも行っております。出展の予定はInstagramでお知らせしております。
+          大きさや軽さは、写真では伝わりません。手に取って確かめられるように、イベントやポップアップストアに出展しています。予定はInstagramでお知らせします。
         </p>
         <div class={styles.meetCards}>
           <a
@@ -301,7 +301,7 @@ const faqs = [
   <ContactCta
     eyebrow="For shops & events"
     title={biz.contactLabel}
-    text="店舗でのお取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談を承っております。内容が固まっていない段階でも、お気軽にご連絡下さい。"
+    text="店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸の相談を受け付けています。内容が固まっていなくても構いません。"
     actions={[{ label: "お取り扱い・出展について相談する", href: biz.contactPath }]}
   />
 

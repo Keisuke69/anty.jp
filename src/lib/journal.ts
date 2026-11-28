@@ -34,7 +34,7 @@ export const journalCategories = {
     cta: {
       eyebrow: "Anty",
       title: "Antyのアクセサリー",
-      text: "パールやクリスタルを使用した、右左で違うアシンメトリーなデザインの耳飾りをお作りしております。金具の変更やアレルギー対応のご相談は、公式オンラインストアより承っております。",
+      text: "パールやクリスタルを使った、右左で形の違うアシンメトリーな耳飾りをつくっています。金具の変更やアレルギー対応の相談は、公式オンラインストアで受け付けています。",
       actions: [
         { label: `${site.store.name} ↗`, href: site.store.url, external: true },
         { label: "アクセサリーについて", href: businesses.accessory.path },
@@ -46,7 +46,7 @@ export const journalCategories = {
     cta: {
       eyebrow: "For makers & shops",
       title: "パーツの卸・お取り扱いのご相談",
-      text: "アクセサリーパーツの卸、店舗でのお取り扱い、イベントやポップアップへの出展についてのご相談を承っております。",
+      text: "アクセサリーパーツの卸、店舗での取り扱い、イベントやポップアップへの出展の相談を受け付けています。",
       actions: [
         {
           label: "お取り扱い・出展について相談する",
