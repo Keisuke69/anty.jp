@@ -22,7 +22,7 @@ const {
   ogImageAlt = "金の花座にコットンパールを据えた、Antyのアシンメトリーな耳飾り",
 } = Astro.props;
 
-const defaultTitle = `${site.name}｜アンティーク調ハンドメイドアクセサリーと技術支援`;
+const defaultTitle = `${site.shortName}｜${site.tagline}｜${site.name}`;
 const fullTitle = title ? `${title}｜${site.name}` : defaultTitle;
 const canonical = path ? new URL(path, site.url).href : null;
 const ogImage = new URL(ogImagePath, site.url).href;
@@ -30,7 +30,14 @@ const ogImage = new URL(ogImagePath, site.url).href;
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-{noindex && <meta name="robots" content="noindex" />}
+{
+  noindex ? (
+    <meta name="robots" content="noindex" />
+  ) : (
+    // 検索結果で大きな画像プレビューを使ってよいと伝える
+    <meta name="robots" content="max-image-preview:large" />
+  )
+}
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 {canonical && <link rel="canonical" href={canonical} />}

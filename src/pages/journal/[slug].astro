@@ -1,0 +1,92 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ContactCta from "../../components/ContactCta.astro";
+import styles from "../../styles/journal.module.css";
+import { site } from "../../site-config";
+import {
+  getJournalPosts,
+  formatJournalDate,
+  isoJournalDate,
+  journalCategories,
+} from "../../lib/journal";
+
+// ファイル名（拡張子を除く）がそのままURLになる
+export async function getStaticPaths() {
+  const posts = await getJournalPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, publishedAt, updatedAt } = post.data;
+const category = journalCategories[post.data.category];
+const path = `/journal/${post.id}/`;
+const { Content } = await render(post);
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: isoJournalDate(publishedAt),
+  dateModified: isoJournalDate(updatedAt ?? publishedAt),
+  inLanguage: "ja",
+  articleSection: category.label,
+  mainEntityOfPage: `${site.url}${path}`,
+  url: `${site.url}${path}`,
+  image: `${site.url}/images/og-image.jpg`,
+  // Base.astro が出力する Organization を @id で参照する
+  author: { "@id": `${site.url}/#organization` },
+  publisher: { "@id": `${site.url}/#organization` },
+};
+---
+
+<Base title={title} description={description} path={path}>
+  <Breadcrumb
+    items={[
+      { label: "TOP", href: "/" },
+      { label: "読みもの", href: "/journal/" },
+      { label: title },
+    ]}
+  />
+
+  <article class={styles.article}>
+    <div class="container">
+      <div class={styles.column}>
+        <header>
+          <p class={styles.meta}>
+            <time datetime={isoJournalDate(publishedAt)}>{formatJournalDate(publishedAt)}</time>
+            <span class={styles.category}>{category.label}</span>
+          </p>
+          <h1 class={styles.title}>{title}</h1>
+          <p class={styles.lead}>{description}</p>
+        </header>
+
+        <div class={styles.body}>
+          <Content />
+        </div>
+
+        <footer class={styles.articleFoot}>
+          {
+            updatedAt && (
+              <p class={styles.updated}>
+                最終更新 <time datetime={isoJournalDate(updatedAt)}>{formatJournalDate(updatedAt)}</time>
+              </p>
+            )
+          }
+          <a class="textLink" href="/journal/"><span>← 読みもの一覧</span></a>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <ContactCta
+    eyebrow={category.cta.eyebrow}
+    title={category.cta.title}
+    text={category.cta.text}
+    actions={category.cta.actions}
+  />
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+</Base>

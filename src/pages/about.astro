@@ -4,7 +4,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ContactCta from "../components/ContactCta.astro";
 import styles from "../styles/about.module.css";
-import { site, contactFormEnabled } from "../site-config";
+import { site, businesses, contactFormEnabled } from "../site-config";
 
 // 値が入っている項目だけを表示する（資本金などは site-config.ts に追記すると出ます）
 const rows = [
@@ -76,16 +76,16 @@ const rows = [
         <h2 class="sectionTitle">事業紹介</h2>
       </div>
       <div class={styles.businessGrid}>
-        <a class={styles.businessCard} href="/business/accessory/">
+        <a class={styles.businessCard} href={businesses.accessory.path}>
           <span class={styles.businessLabel}>Handmade accessory</span>
-          <strong class={styles.businessName}>ハンドメイドアクセサリー事業 →</strong>
+          <strong class={styles.businessName}>{businesses.accessory.businessName} →</strong>
           <span class={styles.businessDesc}>
             アンティーク調のアクセサリーを、企画から製作、販売まで。
           </span>
         </a>
-        <a class={styles.businessCard} href="/business/technology/">
+        <a class={styles.businessCard} href={businesses.technology.path}>
           <span class={styles.businessLabel}>Technology</span>
-          <strong class={styles.businessName}>テクノロジー事業 →</strong>
+          <strong class={styles.businessName}>{businesses.technology.businessName} →</strong>
           <span class={styles.businessDesc}>
             技術顧問・アドバイザリーを中心に、コンサルティング、開発、開発支援。
           </span>

@@ -8,9 +8,9 @@ export default defineConfig({
   site: site.url,
   integrations: [
     // ページ追加時の手動メンテを不要にするため sitemap は自動生成する。
-    // noindex のページ（送信完了）は載せない。404 は Astro 側で除外される。
+    // noindex のページ（事業別のお問い合わせ、送信完了）は載せない。404 は Astro 側で除外される。
     sitemap({
-      filter: (page) => !page.includes("/contact/thanks/"),
+      filter: (page) => !/\/contact\/.+/.test(new URL(page).pathname),
     }),
   ],
   // 旧 next.config.mjs の trailingSlash: true に合わせる

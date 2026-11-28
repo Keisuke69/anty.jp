@@ -22,10 +22,17 @@ pnpm preview # dist/ をローカルで配信して確認する
 | パス | 内容 | ファイル |
 | --- | --- | --- |
 | `/` | トップ | `src/pages/index.astro` |
-| `/business/accessory/` | ハンドメイドアクセサリー事業 | `src/pages/business/accessory.astro` |
-| `/business/technology/` | テクノロジー事業 | `src/pages/business/technology.astro` |
+| `/business/accessory/` | アンティーク調ハンドメイドアクセサリー（ハンドメイドアクセサリー事業） | `src/pages/business/accessory.astro` |
+| `/business/technology/` | 技術顧問・社外CTO（テクノロジー事業） | `src/pages/business/technology.astro` |
 | `/about/` | 会社概要 | `src/pages/about.astro` |
-| `/contact/` | お問い合わせ | `src/pages/contact.astro` |
+| `/contact/` | お問い合わせ（総合） | `src/pages/contact/index.astro` |
+| `/contact/accessory/` | お取り扱い・出展のご相談（noindex） | `src/pages/contact/accessory.astro` |
+| `/contact/technology/` | 技術顧問のご相談（noindex） | `src/pages/contact/technology.astro` |
+| `/contact/thanks/` | 送信完了（noindex） | `src/pages/contact/thanks.astro` |
+| `/journal/` | 読みもの（記事一覧） | `src/pages/journal/index.astro` |
+| `/journal/<記事>/` | 読みものの記事 | `src/pages/journal/[slug].astro`、本文は `src/content/journal/*.md` |
+
+お問い合わせの3ページは、本体を `src/components/ContactBody.astro` にまとめています。事業別の2ページは「お問い合わせ種別」を選択済みで開き、文面とチェックリストだけが変わります。出し分けを URL パラメータと JavaScript ではなく静的なページで行っているのは、クライアント側の JavaScript を増やさないためです。
 
 `src/pages/404.astro` が404ページです。旧URL `/business/handmade/` は `astro.config.ts` の `redirects` で `/business/accessory/` に転送しています。全ページ共通の枠組み（head、ヘッダー、フッター）は `src/layouts/Base.astro` にあり、ヘッダーとフッター、パンくず、問い合わせへの導線は `src/components/` にあります。
 
@@ -36,6 +43,10 @@ pnpm preview # dist/ をローカルで配信して確認する
 | 変えたいもの | 項目 |
 | --- | --- |
 | 会社名、設立、代表者、所在地、メールアドレス | `site` の各項目 |
+| ブランドのカタカナ読み | `site.reading`（入れると構造化データの `alternateName` に追加されます。空なら出力しません） |
+| トップページのタイトルと、ヒーローの小さな一行 | `site.tagline` |
+| 事業の呼び名（タイトル、見出し、リンク文言、パンくず、構造化データ）、事業ページと事業別お問い合わせのパス | `businesses` |
+| フォームの「お問い合わせ種別」と「お問い合わせの例」 | `contactTopics`（並びがそのまま選択肢になります） |
 | お問い合わせフォームの送信先 | `contactFormAction`（下の「お問い合わせフォーム」を参照） |
 | 資本金、決算期、電話番号 | `capital`、`fiscalYearEnd`、`phone`（空にすると会社概要から行ごと消えます） |
 | 公式オンラインストアのリンク | `store` |
@@ -61,13 +72,42 @@ pnpm preview # dist/ をローカルで配信して確認する
 - 各ページの本文は上の表のファイルに直接書いています。文章を直すならそこです。
 - 色、余白、フォントは `src/styles/globals.css` の `:root` にまとめてあります。ページごとのスタイルは `src/styles/*.module.css`、コンポーネントのスタイルは `src/components/*.module.css` です（CSS Modules）。
 - 画像は `public/images/` に置き、`/images/ファイル名` で参照します。
-- ページを増やすときは `src/pages/<パス>.astro` を作り、`src/pages/sitemap.xml.ts` の一覧と、必要なら `src/site-config.ts` の `nav` にも追加してください。
+- ページを増やすときは `src/pages/<パス>.astro` を作ります。サイトマップには自動で載ります。必要なら `src/site-config.ts` の `nav` にも追加してください（ヘッダーのナビはスマートフォンで1行に収めるため4項目にしています）。
+- よくあるご質問は各事業ページの `faqs` に書いています。`src/components/Faq.astro` が、同じ配列から表示と `FAQPage` の構造化データの両方を出します。
+
+### 読みもの（記事）を書く
+
+`src/content/journal/` に Markdown を置くと記事になります。ファイル名（拡張子を除く）がそのままURLになります（`foo-bar.md` → `/journal/foo-bar/`）。一覧、トップページの新着（最大3件）、サイトマップには自動で載ります。
+
+```md
+---
+title: "記事のタイトル"
+description: "検索結果に出る説明文。80〜120字が目安。記事の冒頭にもリードとして表示されます。"
+category: accessory
+publishedAt: 2026-11-28
+---
+
+本文（Markdown）
+```
+
+| 項目 | 内容 |
+| --- | --- |
+| `title` | 記事のタイトル（必須） |
+| `description` | 説明文（必須） |
+| `category` | `accessory`（身に付ける方向け）か `maker`（つくり手の方向け）（必須）。表示名と記事末尾の問い合わせ帯が変わります |
+| `publishedAt` | 公開日（必須）。新しい順に並びます |
+| `updatedAt` | 更新日（任意）。入れると記事の末尾に「最終更新」が出ます |
+| `draft` | `true` の間は本番ビルドに出ません（`pnpm dev` では見えます）。省略すると `false` |
+
+項目の定義は `src/content.config.ts`、カテゴリの表示名と記事末尾の導線は `src/lib/journal.ts`、本文のスタイルは `src/styles/journal.module.css` にあります。
 
 ## SEO
 
 - `src/components/BaseHead.astro` でタイトル、ディスクリプション、canonical、OGP を出力しています。各ページは `Base.astro` に `title` `description` `path` を渡すだけです。
-- `Organization` の構造化データは `src/layouts/Base.astro` にあります。
-- `sitemap.xml` は `src/pages/sitemap.xml.ts` から生成しています。`robots.txt` は `public/robots.txt` の静的ファイルです。
+- **`astro.config.ts` の `site` と `src/site-config.ts` の `url` は、実際に開けるホスト（`www.anty.jp`）と必ず一致させてください。** canonical、og:url、サイトマップ、構造化データがすべてこの値から作られます。`astro.config.ts` は `site-config.ts` の値を import しているので、直すのは `site-config.ts` の `url` だけです。`public/robots.txt` の Sitemap 行は静的ファイルなので、ホストを変えるときは一緒に直します。
+- トップページ以外のタイトルには「｜株式会社Anty」が自動で付きます。noindex でないページには `max-image-preview:large` を出しています。
+- 構造化データ: `Organization` は `src/layouts/Base.astro`（全ページ）、`WebSite` はトップページ、`Service` と `FAQPage` は各事業ページ、`Article` は記事ページ、`BreadcrumbList` は `src/components/Breadcrumb.astro` にあります。
+- サイトマップは `@astrojs/sitemap` がビルド時に `sitemap-index.xml`（と `sitemap-0.xml`）を自動生成します。noindex のページ（事業別のお問い合わせ、送信完了）は `astro.config.ts` の `filter` で除いています。旧URLの `/sitemap.xml` は `sitemap-index.xml` へ301で転送しています。`robots.txt` は `public/robots.txt` の静的ファイルです。
 
 ## アクセス解析（Google Analytics）
 

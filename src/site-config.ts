@@ -3,10 +3,14 @@ export const site = {
   name: "株式会社Anty",
   nameEn: "Anty, Inc.",
   shortName: "Anty",
+  // ブランドのカタカナ読み。入れると構造化データの alternateName に追加されます。空なら出力しません。
+  reading: "",
+  // トップページのタイトルと、ヒーローの小さな一行に使う説明。
+  tagline: "アンティーク調ハンドメイドアクセサリーと技術顧問",
   // 正規ホスト。実際に開けるホスト（www あり）と必ず一致させる。astro.config.ts の site もこの値を参照する。
   url: "https://www.anty.jp",
   description:
-    "株式会社Antyは、アンティーク調ハンドメイドアクセサリーの製作・販売と、ITシステム・ソフトウェアプロダクトの技術支援を行っています。パールやクリスタルを使用した、右左で違うアシンメトリーな耳飾りをつくっています。",
+    "Anty（株式会社Anty）は、アンティーク調ハンドメイドアクセサリーの製作・販売と、ITシステム・ソフトウェアプロダクトの技術顧問を行っています。パールやクリスタルを使用した、右左で違うアシンメトリーな耳飾りをつくっています。",
   // 問い合わせ先メールアドレス。contactFormAction が空の間だけサイトに表示されるフォールバック。
   email: "corporate@anty.jp",
   // お問い合わせフォームの送信先URL。SSGform や Formspree などのフォーム受付サービスで
@@ -67,6 +71,56 @@ export const site = {
 
 // フォーム運用中かどうか。表示の切り替えはすべてこのフラグを見る。
 export const contactFormEnabled = Boolean(site.contactFormAction);
+
+// 事業ごとの呼び名。検索される言葉に合わせた「外向きの名前」をここで一元管理する。
+// タイトル、見出し、ナビ、リンク文言、構造化データがすべてこの値を参照するので、
+// 呼び名を変えたいときはここだけ直せば全ページに反映される。
+// businessName は会社概要などで使う事業名（社内・登記寄りの呼び方）。
+export const businesses = {
+  accessory: {
+    name: "アンティーク調ハンドメイドアクセサリー",
+    shortName: "ハンドメイドアクセサリー",
+    businessName: "ハンドメイドアクセサリー事業",
+    path: "/business/accessory/",
+    contactPath: "/contact/accessory/",
+    contactLabel: "お取り扱い・出展のご相談",
+  },
+  technology: {
+    name: "技術顧問・社外CTO",
+    shortName: "技術顧問・社外CTO",
+    businessName: "テクノロジー事業",
+    path: "/business/technology/",
+    contactPath: "/contact/technology/",
+    contactLabel: "技術顧問のご相談",
+  },
+};
+
+// フォームの「お問い合わせ種別」。並びがそのまま選択肢になる。
+// key は事業別フォーム（/contact/accessory/ など）で初期選択に使う。
+export const contactTopics = [
+  {
+    key: "product",
+    title: "商品について",
+    text: "アクセサリーの仕様やお届けについてのご質問。ご注文済みの商品については、ご購入いただいたショップからのご連絡が確実です。",
+  },
+  {
+    key: "accessory",
+    title: "卸・お取り扱い・出展のご相談",
+    text: "店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談。",
+  },
+  {
+    key: "technology",
+    title: "技術顧問・開発のご相談",
+    text: "技術顧問・社外CTOのご依頼、システム開発やプロダクト開発の相談、開発チームへの参画。",
+  },
+  {
+    key: "other",
+    title: "取材・その他",
+    text: "取材、協業のご提案、採用に関するお問い合わせなど。",
+  },
+] as const;
+
+export type ContactTopicKey = (typeof contactTopics)[number]["key"];
 
 // ヘッダー・フッター共通のナビ。「事業内容」はトップの事業セクションへ送る。
 export const nav = [

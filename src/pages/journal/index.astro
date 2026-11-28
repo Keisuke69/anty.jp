@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import styles from "../../styles/journal.module.css";
+import {
+  getJournalPosts,
+  formatJournalDate,
+  isoJournalDate,
+  journalCategories,
+} from "../../lib/journal";
+
+const posts = await getJournalPosts();
+---
+
+<Base
+  title="読みもの｜ハンドメイドアクセサリーの素材と、つくり手のための話"
+  description="Antyの読みもの。ピアス・イヤリングの素材や金属アレルギーのこと、ハンドメイド作家としてつくること・売ることについて、手を動かしながら分かったことを書いています。"
+  path="/journal/"
+>
+  <Breadcrumb items={[{ label: "TOP", href: "/" }, { label: "読みもの" }]} />
+
+  <PageHeader
+    eyebrow="Journal"
+    title="読みもの"
+    lead="素材のこと、つくること、売ること。アクセサリーを身に付ける方と、つくり手の方の両方に向けて、手を動かしながら分かったことを書いています。"
+  />
+
+  <section class={styles.index}>
+    <div class="container">
+      <ul class={styles.postList}>
+        {
+          posts.map((post) => (
+            <li>
+              <a class={styles.post} href={`/journal/${post.id}/`}>
+                <span class={styles.meta}>
+                  <time datetime={isoJournalDate(post.data.publishedAt)}>
+                    {formatJournalDate(post.data.publishedAt)}
+                  </time>
+                  <span class={styles.category}>
+                    {journalCategories[post.data.category].label}
+                  </span>
+                </span>
+                <strong class={styles.postTitle}>{post.data.title}</strong>
+                <span class={styles.postDesc}>{post.data.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

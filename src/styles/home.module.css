@@ -13,6 +13,16 @@
   color: var(--heading);
 }
 
+/* h1 の中の小さな一行（屋号と事業の説明） */
+.heroKicker {
+  display: block;
+  margin-bottom: 22px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
 .divider {
   display: flex;
   align-items: center;
@@ -204,6 +214,63 @@
   color: var(--text-note);
 }
 
+/* 読みもの（新着） */
+.journal {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.journalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.journalText {
+  margin: 20px 0 0;
+  font-size: 15.5px;
+  line-height: 2.15;
+  color: var(--text-sub);
+}
+
+.journalLink {
+  margin-top: 24px;
+}
+
+.journalList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.journalList li {
+  border-top: 1px solid var(--rule);
+}
+
+.journalList li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.journalList a {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  font-size: 15px;
+  line-height: 2.05;
+}
+
+.journalList time {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-note);
+  line-height: 2.45;
+}
+
 /* 会社概要（要約） */
 .company {
   padding: 88px 0;
@@ -256,6 +323,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  .journalGrid,
   .companyGrid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -271,8 +339,18 @@
     font-size: 26px;
   }
 
+  .heroKicker {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+  }
+
   .heroLead {
     font-size: 15px;
+  }
+
+  .journalList a {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   /* 低い帯は横長画面でのみ成立するため、スマートフォンでは 4/3 に */
@@ -281,6 +359,7 @@
   }
 
   .business,
+  .journal,
   .company {
     padding: 64px 0;
   }
