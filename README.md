@@ -1,6 +1,6 @@
 # anty.jp
 
-株式会社Anty のコーポレートサイト。Astro で作り、静的ファイルとして書き出しています。ホスティングは Vercel です。ビルド出力に JavaScript は含まれません（GA4 の計測タグを除く）。
+株式会社Anty のコーポレートサイト。Astro で作り、静的ファイルとして書き出しています。Cloudflare Workers の静的アセット配信でホスティングしています。ビルド出力に JavaScript は含まれません（GA4 の計測タグを除く）。
 
 ## 開発
 
@@ -15,7 +15,7 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 ## デプロイ
 
-`master` に入ると Vercel が本番へデプロイします。プルリクエストを作るとプレビュー用のURLが発行されるので、公開前の確認はそこでできます。
+`master` に入ると、Cloudflare の Workers Builds がビルドして本番（`https://www.anty.jp`）へデプロイします。配信の設定は `wrangler.jsonc` にあり、`dist/` を静的アセットとして配信するだけの構成です。リダイレクトは `public/_redirects` に書きます。公開前の確認は、手元で `pnpm build` と `pnpm preview` を実行して行えます。
 
 ## ページ構成
 
@@ -118,6 +118,6 @@ publishedAt: 2026-11-28
 
 ## Search Console
 
-- 所有権の確認は2通りあります。ドメインごとまとめて確認できる DNS の TXT レコード（Vercel で使っているドメインの DNS に追加）のほうが堅く、コードの変更も要りません。
+- 所有権の確認は2通りあります。ドメインごとまとめて確認できる DNS の TXT レコード（ドメインの DNS に追加）のほうが堅く、コードの変更も要りません。
 - meta タグで確認する場合は、Search Console が発行した確認コードを `src/site-config.ts` の `googleSiteVerification` に入れて再デプロイします。空のままなら meta タグは出力されません。確認が済んだあとも、外すと所有権が失われるので入れたままにしてください。
 - 登録するサイトマップは `https://www.anty.jp/sitemap-index.xml` です。
