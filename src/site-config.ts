@@ -101,31 +101,33 @@ export const contactTopics = [
   {
     key: "product",
     title: "商品について",
-    text: "アクセサリーの仕様やお届けについてのご質問。ご注文済みの商品については、ご購入いただいたショップからのご連絡が確実です。",
+    text: "アクセサリーの仕様やお届けについての質問。注文済みの商品は、購入したショップから連絡するのが確実です。",
   },
   {
     key: "accessory",
     title: "卸・お取り扱い・出展のご相談",
-    text: "店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談。",
+    text: "店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸の相談。",
   },
   {
     key: "technology",
     title: "技術顧問・開発のご相談",
-    text: "技術顧問・社外CTOのご依頼、システム開発やプロダクト開発の相談、開発チームへの参画。",
+    text: "技術顧問・社外CTOの依頼、システム開発やプロダクト開発の相談、開発チームへの参加。",
   },
   {
     key: "other",
     title: "取材・その他",
-    text: "取材、協業のご提案、採用に関するお問い合わせなど。",
+    text: "取材、協業の提案、採用についての問い合わせなど。",
   },
 ] as const;
 
 export type ContactTopicKey = (typeof contactTopics)[number]["key"];
 
-// ヘッダー・フッター共通のナビ。「事業内容」はトップの事業セクションへ送る。
-export const nav = [
-  { href: "/", label: "TOP" },
-  { href: "/#business", label: "事業内容" },
+// ヘッダーのナビ。二つの事業ページへ直接リンクする。TOPへはロゴから戻れるので項目にしない。
+// スマートフォンで1行に収めるため4項目まで、ラベルは短い呼び名にしている。
+// cta: true の項目は枠で囲んで目立たせる。
+export const nav: { href: string; label: string; cta?: boolean }[] = [
+  { href: businesses.accessory.path, label: "アクセサリー" },
+  { href: businesses.technology.path, label: "技術顧問" },
   { href: "/about/", label: "会社概要" },
-  { href: "/contact/", label: "お問い合わせ" },
+  { href: "/contact/", label: "お問い合わせ", cta: true },
 ];

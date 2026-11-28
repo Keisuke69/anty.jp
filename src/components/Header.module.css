@@ -23,10 +23,10 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 64px;
+  gap: 12px 56px;
   list-style: none;
   margin: 0;
-  padding: 18px;
+  padding: 12px 18px;
   font-family: var(--font-sans);
   font-size: 13.5px;
   letter-spacing: 0.1em;
@@ -37,9 +37,24 @@
   color: var(--brown);
 }
 
+/* お問い合わせだけは枠で囲んで、どのページからも目に入るようにする */
+.cta {
+  display: inline-block;
+  padding: 7px 18px;
+  border: 1px solid var(--brown);
+  color: var(--brown);
+}
+
+.cta:hover,
+.cta.active {
+  background: var(--brown);
+  color: var(--dark-button-text);
+  text-decoration: none;
+}
+
 @media (max-width: 899px) {
   .nav ul {
-    gap: 40px;
+    gap: 32px;
   }
 }
 
@@ -48,10 +63,15 @@
     height: 56px;
   }
 
-  /* ナビは4項目なので gap を詰めて1行維持（ハンバーガー不要） */
+  /* ナビは4項目なので gap と字間を詰めて1行維持（ハンバーガー不要） */
   .nav ul {
-    gap: 24px;
-    padding: 16px 12px;
-    font-size: 12.5px;
+    gap: 8px 14px;
+    padding: 12px 8px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .cta {
+    padding: 6px 10px;
   }
 }

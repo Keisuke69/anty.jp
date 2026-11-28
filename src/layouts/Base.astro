@@ -12,9 +12,11 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
+  // ページを表示したときにGA4へ送るイベント名（送信完了ページの generate_lead）
+  gaEvent?: string;
 }
 
-const { title, description, path, noindex, ogImage, ogImageAlt } = Astro.props;
+const { title, description, path, noindex, ogImage, ogImageAlt, gaEvent } = Astro.props;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -78,13 +80,16 @@ const enableAnalytics = import.meta.env.PROD && Boolean(site.gaId);
     }
     {
       enableAnalytics && (
-        <script is:inline define:vars={{ gaId: site.gaId }}>
+        <script is:inline define:vars={{ gaId: site.gaId, gaEvent: gaEvent ?? "" }}>
           window.dataLayer = window.dataLayer || [];
           function gtag() {
             dataLayer.push(arguments);
           }
           gtag("js", new Date());
           gtag("config", gaId);
+          // 再読み込みや「戻る」での再表示では数えない（送信完了ページの二重計上を避ける）
+          const nav = performance.getEntriesByType("navigation")[0];
+          if (gaEvent && (!nav || nav.type === "navigate")) gtag("event", gaEvent);
         </script>
       )
     }

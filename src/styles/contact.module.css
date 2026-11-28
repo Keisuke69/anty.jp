@@ -109,6 +109,14 @@
   outline-offset: 0;
 }
 
+.hint {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-note);
+}
+
 /* ハニーポット。画面の外に出して人間には見せない（display:none だとボットも埋めないため） */
 .trap {
   position: absolute;

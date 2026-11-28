@@ -11,8 +11,9 @@ import styles from "../../styles/contact-thanks.module.css";
 
 <Base
   title="送信完了"
-  description="お問い合わせを受け付けました。内容を確認のうえ、数日以内にご返信します。"
+  description="お問い合わせを受け付けました。内容を確認して、数日以内に返信します。"
   noindex
+  gaEvent="generate_lead"
 >
   <Breadcrumb
     items={[
@@ -25,14 +26,14 @@ import styles from "../../styles/contact-thanks.module.css";
   <PageHeader
     eyebrow="Thank you"
     title="送信ありがとうございました"
-    lead="お問い合わせを受け付けました。内容を確認のうえ、数日以内にメールでご返信します。"
+    lead="お問い合わせを受け付けました。内容を確認して、数日以内にメールで返信します。"
   />
 
   <section class={styles.thanks}>
     <div class="container">
       <div class={styles.card}>
         <p class={styles.note}>
-          数日たっても返信が届かない場合は、お手数ですが迷惑メールフォルダに振り分けられていないかご確認ください。
+          数日たっても返信が届かない時は、迷惑メールフォルダをご確認ください。
         </p>
         <a class="textLink" href="/"><span>TOPへ戻る</span></a>
       </div>

@@ -1,3 +1,21 @@
+/* こんな時に（「これまでの経験」の強みと同じ、2列の罫線グリッドを使う） */
+.cases {
+  padding: 72px 0 0;
+}
+
+.casesHead {
+  margin-bottom: 40px;
+}
+
+.cases .strengthGrid {
+  margin-top: 0;
+}
+
+.casesLink {
+  margin: 36px 0 0;
+  text-align: center;
+}
+
 /* サービス3列。罫線とタイポグラフィで構成する（写真は使わない） */
 .services {
   padding: 72px 0;
@@ -206,6 +224,10 @@
 }
 
 @media (max-width: 599px) {
+  .cases {
+    padding-top: 56px;
+  }
+
   .services {
     padding: 56px 0;
   }

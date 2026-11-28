@@ -21,7 +21,7 @@ interface Props {
 
 const { variant } = Astro.props;
 
-const formLead = contactFormEnabled ? "下のフォームから" : "メールで";
+const formLead = contactFormEnabled ? "下のフォームで" : "メールで";
 
 const variants: Record<
   Variant,
@@ -38,46 +38,46 @@ const variants: Record<
     path: "/contact/",
     title: "お問い合わせ",
     description:
-      "株式会社Antyへのお問い合わせ。アクセサリーの卸・お取り扱い・出展のご相談、技術顧問やシステム開発のご相談は、こちらのページから承っています。",
-    lead: `どちらの事業についても、${formLead}承っています。数日以内にご返信します。`,
+      "株式会社Antyへのお問い合わせ。アクセサリーの卸・取り扱い・出展の相談、技術顧問やシステム開発の相談は、このページのフォームで受け付けています。",
+    lead: `どちらの事業についても、${formLead}受け付けています。数日以内に返信します。`,
     // フォームでは名前とメールアドレスが入力欄になるので、内容についてのお願いだけ残す
     checklist: contactFormEnabled
       ? [
-          "お困りごとやご要望の具体的な内容",
-          "ご希望の時期や予算感（開発のご相談の場合、決まっていれば）",
+          "困っていることや、要望の具体的な内容",
+          "希望の時期や予算感（開発のご相談の場合、決まっていれば）",
         ]
       : [
           "貴社名・お名前（個人のお客さまはお名前のみで結構です）",
-          "ご返信先のメールアドレス",
-          "お問い合わせの内容（お困りごとやご要望）",
-          "ご希望の時期や予算感（開発のご相談の場合、決まっていれば）",
+          "返信先のメールアドレス",
+          "お問い合わせの内容（困っていることや要望）",
+          "希望の時期や予算感（開発のご相談の場合、決まっていれば）",
         ],
   },
   accessory: {
     path: businesses.accessory.contactPath,
     title: businesses.accessory.contactLabel,
     description:
-      "Antyのアクセサリーの店舗でのお取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談を承っています。",
-    lead: `店舗でのお取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談を、${formLead}承っています。内容が固まっていない段階でも構いません。数日以内にご返信します。`,
+      "Antyのアクセサリーの店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸の相談を受け付けています。",
+    lead: `店舗での取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸の相談を、${formLead}受け付けています。内容が固まっていなくても構いません。数日以内に返信します。`,
     defaultTopic: "accessory",
     checklist: [
       "店舗やイベントの概要（名称、場所、開催や展開の時期など）",
-      "ご希望の内容（お取り扱い、出展、パーツの卸など）",
-      "ご希望の時期（決まっていれば）",
+      "希望の内容（取り扱い、出展、パーツの卸など）",
+      "希望の時期（決まっていれば）",
     ],
   },
   technology: {
     path: businesses.technology.contactPath,
     title: businesses.technology.contactLabel,
     description:
-      "株式会社Antyへの技術顧問・社外CTOのご依頼、システム開発や開発体制づくりのご相談を承っています。",
-    lead: `${businesses.technology.name}のご依頼、開発や体制づくりのご相談を、${formLead}承っています。要件が固まっていない段階でも構いません。数日以内にご返信します。`,
+      "株式会社Antyへの技術顧問・社外CTOの依頼、システム開発や開発体制づくりの相談を受け付けています。",
+    lead: `${businesses.technology.name}の依頼、開発や体制づくりの相談を、${formLead}受け付けています。要件が固まっていなくても構いません。数日以内に返信します。`,
     defaultTopic: "technology",
     checklist: [
-      "いまのご状況と、お困りごとやご要望",
+      "いまの状況と、困っていることや要望",
       "事業と開発体制の概要（事業の段階、チームの人数など）",
-      "ご希望の関わり方（継続的な顧問、単発のご相談、開発への参画など。未定でも構いません）",
-      "ご希望の時期や予算感（決まっていれば）",
+      "希望の関わり方（継続的な顧問、単発のご相談、開発への参画など。未定でも構いません）",
+      "希望の時期や予算感（決まっていれば）",
     ],
   },
 };
@@ -137,7 +137,7 @@ const crumbs = isGeneral
             </div>
             <div class={styles.field}>
               <label for="contact-email">
-                メールアドレス（ご返信先）<span class={styles.required}>必須</span>
+                メールアドレス（返信先）<span class={styles.required}>必須</span>
               </label>
               <input id="contact-email" name="email" type="email" required autocomplete="email" />
             </div>
@@ -158,7 +158,16 @@ const crumbs = isGeneral
               <label for="contact-message">
                 お問い合わせ内容<span class={styles.required}>必須</span>
               </label>
-              <textarea id="contact-message" name="message" rows="8" required />
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="8"
+                required
+                aria-describedby="contact-message-hint"
+              />
+              <p id="contact-message-hint" class={styles.hint}>
+                箇条書きや一言でも構いません。困っていること、要望、希望の時期などを書いてください。
+              </p>
             </div>
             {/* スパムボット向けの罠。人間には見えない欄で、入力されていたら弾く */}
             <div class={styles.trap} aria-hidden="true">
@@ -170,7 +179,7 @@ const crumbs = isGeneral
             <button class={styles.submit} type="submit">
               送信する
             </button>
-            <p class={styles.formNote}>ご入力いただいた情報は、お問い合わせへの対応にのみ使用します。</p>
+            <p class={styles.formNote}>入力された情報は、問い合わせへの対応にだけ使います。</p>
           </form>
         </div>
       </section>
@@ -209,7 +218,7 @@ const crumbs = isGeneral
             }
           </div>
           <p class={styles.shopNote}>
-            商品に関するご質問は、
+            商品についての質問は、
             <a href={site.store.url} target="_blank" rel="noopener">
               オンラインストア
             </a>
@@ -223,7 +232,7 @@ const crumbs = isGeneral
                 </span>
               ))
             }
-            の各ショップページからもお送りいただけます。
+            の各ショップページからも送れます。
           </p>
         </div>
       </section>
@@ -234,7 +243,7 @@ const crumbs = isGeneral
     <div class={`container ${styles.beforeGrid}`}>
       <div>
         <span class="eyebrow">Before you write</span>
-        <h2 class="sectionTitle">お書き添えいただきたいこと</h2>
+        <h2 class="sectionTitle">書き添えてほしいこと</h2>
       </div>
       <ul class={styles.checkList}>
         {page.checklist.map((item) => <li>{item}</li>)}

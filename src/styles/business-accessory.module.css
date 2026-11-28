@@ -1,12 +1,16 @@
-/* 写真帯 */
+/* 最初の写真。正方形の写真を切り取らずに、幅を抑えた額で中央に置く */
 .photoBand {
   padding-top: 44px;
 }
 
+.photoFrame {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
 .photoWide {
-  aspect-ratio: 16 / 5;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center 50%;
 }
 
 /* コンセプト「三つのとき」 */
@@ -310,10 +314,6 @@
 }
 
 @media (max-width: 599px) {
-  .photoWide {
-    aspect-ratio: 4 / 3;
-  }
-
   .concept,
   .works,
   .meet {
