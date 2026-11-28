@@ -15,7 +15,7 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 ## デプロイ
 
-`master` に入ると、Cloudflare の Workers Builds がビルドして本番（`https://www.anty.jp`）へデプロイします。配信の設定は `wrangler.jsonc` にあり、`dist/` を静的アセットとして配信するだけの構成です。リダイレクトは `public/_redirects` に書きます。公開前の確認は、手元で `pnpm build` と `pnpm preview` を実行して行えます。
+`master` に入ると、Cloudflare の Workers Builds がビルドして本番（`https://www.anty.jp`）へデプロイします。配信の設定は `wrangler.jsonc` にあり、`dist/` を静的アセットとして配信するだけの構成です。リダイレクトは `public/_redirects` に書きます。プルリクエストを作ると、同じく Workers Builds が `wrangler preview` でプレビューを作ります（`wrangler.jsonc` の `previews` がそのための設定です）。手元では `pnpm build` と `pnpm preview` で確認できます。
 
 ## ページ構成
 
