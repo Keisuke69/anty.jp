@@ -1,8 +1,11 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { site } from "./src/site-config";
 
 export default defineConfig({
-  site: "https://anty.jp",
+  // 正規ホストは src/site-config.ts の site.url に一本化している（canonical・サイトマップ・構造化データが同じ値を使う）。
+  // 実際に開けるホスト（www.anty.jp）と必ず一致させること。
+  site: site.url,
   integrations: [
     // ページ追加時の手動メンテを不要にするため sitemap は自動生成する。
     // noindex のページ（送信完了）は載せない。404 は Astro 側で除外される。

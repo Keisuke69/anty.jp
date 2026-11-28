@@ -54,7 +54,7 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 フォームは素の HTML `<form>` の POST だけで動くので、JavaScript を含めない方針はそのままです。スパム対策として `_gotcha` のハニーポット欄を入れていますが（Formspree はこれで自動で弾きます）、必要ならサービス側の設定（reCAPTCHA など）も併用してください。
 
-送信後のサンキューページは `/contact/thanks/`（`src/pages/contact/thanks.astro`、noindex）です。SSGform 管理画面の「送信後転送URL」に `https://anty.jp/contact/thanks/` を設定すると、送信完了後にこのページへ転送されます。未設定の間は SSGform 標準の完了画面が表示されます。
+送信後のサンキューページは `/contact/thanks/`（`src/pages/contact/thanks.astro`、noindex）です。SSGform 管理画面の「送信後転送URL」に `https://www.anty.jp/contact/thanks/` を設定すると、送信完了後にこのページへ転送されます。未設定の間は SSGform 標準の完了画面が表示されます。
 
 そのほか。
 
@@ -80,4 +80,4 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 - 所有権の確認は2通りあります。ドメインごとまとめて確認できる DNS の TXT レコード（Vercel で使っているドメインの DNS に追加）のほうが堅く、コードの変更も要りません。
 - meta タグで確認する場合は、Search Console が発行した確認コードを `src/site-config.ts` の `googleSiteVerification` に入れて再デプロイします。空のままなら meta タグは出力されません。確認が済んだあとも、外すと所有権が失われるので入れたままにしてください。
-- 登録するサイトマップは `https://anty.jp/sitemap.xml` です。
+- 登録するサイトマップは `https://www.anty.jp/sitemap-index.xml` です。

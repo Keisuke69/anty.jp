@@ -3,7 +3,8 @@ export const site = {
   name: "株式会社Anty",
   nameEn: "Anty, Inc.",
   shortName: "Anty",
-  url: "https://anty.jp",
+  // 正規ホスト。実際に開けるホスト（www あり）と必ず一致させる。astro.config.ts の site もこの値を参照する。
+  url: "https://www.anty.jp",
   description:
     "株式会社Antyは、アンティーク調ハンドメイドアクセサリーの製作・販売と、ITシステム・ソフトウェアプロダクトの技術支援を行っています。パールやクリスタルを使用した、右左で違うアシンメトリーな耳飾りをつくっています。",
   // 問い合わせ先メールアドレス。contactFormAction が空の間だけサイトに表示されるフォールバック。
