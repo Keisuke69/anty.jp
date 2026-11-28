@@ -285,3 +285,15 @@ a:hover {
 .button--ghost:hover {
   color: var(--dark-heading);
 }
+
+/* 紙地の上に置く濃い茶のボタン（ページ冒頭のお問い合わせ導線など） */
+.button--solid {
+  background: var(--brown);
+  color: var(--dark-button-text);
+}
+
+.button--solid:hover {
+  background: var(--gold);
+  color: var(--paper-card);
+  text-decoration: none;
+}

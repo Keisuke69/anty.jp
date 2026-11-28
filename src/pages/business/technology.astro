@@ -43,6 +43,26 @@ const services = [
   },
 ];
 
+// 相談のきっかけになりやすい状況。「できること」「これまでの経験」に書いた範囲の言い換えにとどめる。
+const cases = [
+  {
+    title: "社内にCTOや技術責任者がいない",
+    text: "経営判断に技術の視点が要る時に、技術顧問として継続して関わります。開発会社の提案や見積りへのセカンドオピニオンも引き受けます。",
+  },
+  {
+    title: "技術選定やアーキテクチャに不安がある",
+    text: "事業のフェーズに合った技術選定、クラウドアーキテクチャの設計とレビュー、既存システムの見直しを、判断の根拠から一緒に整理します。",
+  },
+  {
+    title: "エンジニア組織をこれから立ち上げる",
+    text: "一人目のエンジニア採用から、育成、メンタリング、マネジメントの進め方まで。組織づくりの相談相手になります。",
+  },
+  {
+    title: "生成AIを開発に取り入れたい",
+    text: "AIエージェントを使った少人数開発を実践している立場から、生成AIを前提にした開発体制づくりを支援します。",
+  },
+];
+
 // 担当者の経歴。個人名は出さず、経験の内容だけを記載しています。
 const strengths = [
   {
@@ -152,7 +172,34 @@ const faqs = [
     eyebrow="Technology"
     title={biz.name}
     lead="技術顧問・アドバイザリーを中心に、ITシステムとソフトウェアプロダクトのコンサルティング、開発、開発支援を行っています。手を動かしてつくる仕事を続けている立場から、決めごとの段階からご一緒します。"
+    ctaLabel="技術顧問について相談する"
+    ctaHref={biz.contactPath}
+    ctaNote="要件が固まっていなくても構いません。数日以内に返信します。"
   />
+
+  <section class={styles.cases}>
+    <div class="container">
+      <div class={`sectionHead ${styles.casesHead}`}>
+        <span class="eyebrow">When to ask</span>
+        <h2 class="sectionTitle">こんな時に</h2>
+      </div>
+      <div class={styles.strengthGrid}>
+        {
+          cases.map((item) => (
+            <div class={styles.strength}>
+              <h3 class={styles.strengthTitle}>{item.title}</h3>
+              <p class={styles.strengthText}>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class={styles.casesLink}>
+        <a class="textLink" href={biz.contactPath}>
+          <span>当てはまる状況があれば、フォームから相談してください →</span>
+        </a>
+      </p>
+    </div>
+  </section>
 
   <section class={styles.services}>
     <div class="container">

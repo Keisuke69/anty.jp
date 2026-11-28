@@ -1,3 +1,6 @@
 # Cloudflare Workers（静的アセット配信）用のリダイレクト。
 # sitemap は @astrojs/sitemap の導入で sitemap-index.xml に変わった。Search Console の登録済みURLを生かすための301。
 /sitemap.xml /sitemap-index.xml 301
+# 旧URL。astro.config.ts の redirects は meta refresh のHTMLを書き出すだけなので、ここで301を返す。
+/business/handmade /business/accessory/ 301
+/business/handmade/ /business/accessory/ 301

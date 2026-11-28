@@ -34,7 +34,7 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 お問い合わせの3ページは、本体を `src/components/ContactBody.astro` にまとめています。事業別の2ページは「お問い合わせ種別」を選択済みで開き、文面とチェックリストだけが変わります。出し分けを URL パラメータと JavaScript ではなく静的なページで行っているのは、クライアント側の JavaScript を増やさないためです。
 
-`src/pages/404.astro` が404ページです。旧URL `/business/handmade/` は `astro.config.ts` の `redirects` で `/business/accessory/` に転送しています。全ページ共通の枠組み（head、ヘッダー、フッター）は `src/layouts/Base.astro` にあり、ヘッダーとフッター、パンくず、問い合わせへの導線は `src/components/` にあります。
+`src/pages/404.astro` が404ページです。旧URL `/business/handmade/` は `public/_redirects` の301で `/business/accessory/` に転送しています。`astro.config.ts` の `redirects` にも同じ転送がありますが、こちらは meta refresh のHTMLを書き出すだけです（`_redirects` が効かない手元の `pnpm preview` 用）。全ページ共通の枠組み（head、ヘッダー、フッター）は `src/layouts/Base.astro` にあり、ヘッダーとフッター、パンくず、問い合わせへの導線は `src/components/` にあります。
 
 ## 内容を変更するとき
 
@@ -53,7 +53,7 @@ pnpm preview # dist/ をローカルで配信して確認する
 | minne と Creema のリンク | `shops` |
 | Instagram のリンク | `instagram` |
 | 定款上の事業内容 | `purposes` |
-| グローバルナビの項目と順番 | `nav` |
+| ヘッダーのナビの項目と順番 | `nav`（`cta: true` の項目は枠つきになります。フッターのリンクは `src/components/Footer.astro` の `footerNav`） |
 | GA4 の測定ID、Search Console の確認コード | `gaId`、`googleSiteVerification` |
 
 ### お問い合わせフォーム
@@ -71,8 +71,9 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 - 各ページの本文は上の表のファイルに直接書いています。文章を直すならそこです。
 - 色、余白、フォントは `src/styles/globals.css` の `:root` にまとめてあります。ページごとのスタイルは `src/styles/*.module.css`、コンポーネントのスタイルは `src/components/*.module.css` です（CSS Modules）。
-- 画像は `public/images/` に置き、`/images/ファイル名` で参照します。
-- ページを増やすときは `src/pages/<パス>.astro` を作ります。サイトマップには自動で載ります。必要なら `src/site-config.ts` の `nav` にも追加してください（ヘッダーのナビはスマートフォンで1行に収めるため4項目にしています）。
+- 本文に載せる写真とロゴは `src/assets/` に置き、`astro:assets` の `<Image>` で読み込みます。ビルド時に WebP へ変換し、画面幅に合わせた大きさ（srcset）を書き出します。`widths` と `sizes` は表示幅に合わせて決めているので、写真の表示幅を変えるときは一緒に直してください。
+- `public/images/` に置くのは、URLを固定したい画像だけです（OG画像の `og-image.jpg` `og-image-technology.jpg` と、構造化データの `logo` が絶対URLで参照する `logo-anty.png`）。
+- ページを増やすときは `src/pages/<パス>.astro` を作ります。サイトマップには自動で載ります。必要なら `src/site-config.ts` の `nav` にも追加してください（ヘッダーのナビはスマートフォンで1行に収めるため4項目にしています。TOPへはロゴから戻れます）。
 - よくあるご質問は各事業ページの `faqs` に書いています。`src/components/Faq.astro` が、同じ配列から表示と `FAQPage` の構造化データの両方を出します。
 
 ### 読みもの（記事）を書く
@@ -114,6 +115,7 @@ publishedAt: 2026-11-28
 - GA4 のタグ（gtag スニペット）は `src/layouts/Base.astro` に直接書いています。測定 ID は `src/site-config.ts` の `gaId` にまとめてあります。
 - タグが入るのは本番ビルド（`pnpm build`）だけです。`pnpm dev` では出力しないので、開発中のアクセスは計測されません。
 - `gaId` を空にすると、タグごと出力されなくなります。
+- 送信完了ページ（`/contact/thanks/`）を表示すると、GA4 に `generate_lead` イベントを送ります（`Base.astro` の `gaEvent`）。再読み込みや「戻る」での再表示では送りません。**GA4 の管理画面で `generate_lead` をキーイベントに設定してください。** 問い合わせの件数と流入元を追えるようになります。SSGform の「送信後転送URL」が設定されていることが前提です。
 - ページ間の移動は毎回フルリロードなので、どのページでも通常の page_view が送信されます。GA4 の拡張計測機能（履歴の変更に基づくページの変更）には依存していません。
 
 ## Search Console

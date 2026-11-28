@@ -122,10 +122,12 @@ export const contactTopics = [
 
 export type ContactTopicKey = (typeof contactTopics)[number]["key"];
 
-// ヘッダー・フッター共通のナビ。「事業内容」はトップの事業セクションへ送る。
-export const nav = [
-  { href: "/", label: "TOP" },
-  { href: "/#business", label: "事業内容" },
+// ヘッダーのナビ。二つの事業ページへ直接リンクする。TOPへはロゴから戻れるので項目にしない。
+// スマートフォンで1行に収めるため4項目まで、ラベルは短い呼び名にしている。
+// cta: true の項目は枠で囲んで目立たせる。
+export const nav: { href: string; label: string; cta?: boolean }[] = [
+  { href: businesses.accessory.path, label: "アクセサリー" },
+  { href: businesses.technology.path, label: "技術顧問" },
   { href: "/about/", label: "会社概要" },
-  { href: "/contact/", label: "お問い合わせ" },
+  { href: "/contact/", label: "お問い合わせ", cta: true },
 ];

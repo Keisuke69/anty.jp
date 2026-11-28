@@ -158,7 +158,16 @@ const crumbs = isGeneral
               <label for="contact-message">
                 お問い合わせ内容<span class={styles.required}>必須</span>
               </label>
-              <textarea id="contact-message" name="message" rows="8" required />
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="8"
+                required
+                aria-describedby="contact-message-hint"
+              />
+              <p id="contact-message-hint" class={styles.hint}>
+                箇条書きや一言でも構いません。困っていること、要望、希望の時期などを書いてください。
+              </p>
             </div>
             {/* スパムボット向けの罠。人間には見えない欄で、入力されていたら弾く */}
             <div class={styles.trap} aria-hidden="true">

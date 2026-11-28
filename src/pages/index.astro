@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import ContactCta from "../components/ContactCta.astro";
+import { Image } from "astro:assets";
 import styles from "../styles/home.module.css";
 import { site, businesses } from "../site-config";
 import { getJournalPosts, formatJournalDate } from "../lib/journal";
+import photoDetailGold from "../assets/photo-detail-gold.jpg";
 
 // 検索結果のサイト名用。トップページにだけ出す。
 const websiteJsonLd = {
@@ -22,14 +24,6 @@ const latestPosts = (await getJournalPosts()).slice(0, 3);
 ---
 
 <Base path="/">
-  <link
-    slot="head"
-    rel="preload"
-    href="/images/photo-detail-gold.jpg"
-    as="image"
-    fetchpriority="high"
-  />
-
   <section class={styles.hero}>
     <div class="container">
       <h1 class={styles.heroTitle}>
@@ -50,12 +44,15 @@ const latestPosts = (await getJournalPosts()).slice(0, 3);
   <section class={styles.photoBand}>
     <div class="container">
       <div class="frame">
-        <img
-          src="/images/photo-detail-gold.jpg"
+        {/* sizes は額縁の内側の表示幅（最大で約1110px）。表示幅を変えるときは widths と一緒に直す */}
+        <Image
+          src={photoDetailGold}
           alt="金の花座にコットンパールを据え、クリスタルとパールの房を重ねたアシンメトリーな耳飾り"
-          width="1600"
-          height="2131"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 1279px) 100vw, 1112px"
+          quality={70}
           class={styles.photoWide}
+          loading="eager"
           fetchpriority="high"
         />
       </div>

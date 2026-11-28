@@ -1,9 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import styles from "./Footer.module.css";
 import { site, businesses } from "../site-config";
+import logo from "../assets/logo-anty.png";
 
-// フッターは全ページ共通の内部リンクとして、事業詳細ページへ直接リンクする
-// （ヘッダーの「事業内容」はトップのセクション行きなので、ここが唯一の全ページ導線）
+// フッターは全ページ共通の内部リンク。ヘッダーのナビにない「TOP」と「読みもの」もここに置く。
+// 事業ページへのリンクは、ヘッダーの短い呼び名ではなく `businesses` の呼び名（shortName）で出す。
 const footerNav = [
   { href: "/", label: "TOP" },
   { href: businesses.accessory.path, label: businesses.accessory.shortName },
@@ -21,14 +23,7 @@ const showAddress = Astro.url.pathname === "/";
 
 <footer class={styles.footer}>
   <div class={styles.inner}>
-    <img
-      class={styles.logo}
-      src="/images/logo-anty.png"
-      alt="株式会社Anty"
-      width="1032"
-      height="466"
-      loading="lazy"
-    />
+    <Image class={styles.logo} src={logo} alt="株式会社Anty" width={232} densities={[1, 2]} />
     {
       showAddress && (
         <p class={styles.address}>
