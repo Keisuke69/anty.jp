@@ -2,15 +2,29 @@
 import styles from "./ContactCta.module.css";
 import { site, contactFormEnabled } from "../site-config";
 
-// 濃い茶のお問い合わせ帯。TOPと各事業ページの末尾で共通。
+// 濃い茶のお問い合わせ帯。TOPと各事業ページ、読みものの末尾で共通。
+// actions を省略すると「お問い合わせ → /contact/」のボタン1つになる。
+interface Action {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
 interface Props {
   eyebrow?: string;
   title: string;
   text: string;
   id?: string;
+  actions?: readonly Action[];
 }
 
-const { eyebrow, title, text, id } = Astro.props;
+const {
+  eyebrow,
+  title,
+  text,
+  id,
+  actions = [{ label: "お問い合わせ", href: "/contact/" }],
+} = Astro.props;
 ---
 
 <section class={styles.cta} id={id}>
@@ -19,7 +33,18 @@ const { eyebrow, title, text, id } = Astro.props;
     <h2 class={styles.title}>{title}</h2>
     <p class={styles.text}>{text}</p>
     <div class="buttonRow">
-      <a class="button" href="/contact/">お問い合わせ</a>
+      {
+        actions.map((action) => (
+          <a
+            class="button"
+            href={action.href}
+            target={action.external ? "_blank" : undefined}
+            rel={action.external ? "noopener" : undefined}
+          >
+            {action.label}
+          </a>
+        ))
+      }
       {
         !contactFormEnabled && (
           <a class="button button--ghost" href={`mailto:${site.email}`}>

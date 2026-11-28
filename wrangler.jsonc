@@ -4,6 +4,9 @@
 {
 	"name": "anty-jp",
 	"compatibility_date": "2026-08-01",
+	// プルリクエストのプレビュー（Workers Builds が本番以外のブランチで `wrangler preview` を実行する）に必要。
+	// 中身は空でよい。assets などの設定は最上位のものがそのまま使われる。
+	"previews": {},
 	"assets": {
 		"directory": "./dist",
 		"not_found_handling": "404-page"

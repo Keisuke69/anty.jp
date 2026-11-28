@@ -2,7 +2,23 @@
 import Base from "../layouts/Base.astro";
 import ContactCta from "../components/ContactCta.astro";
 import styles from "../styles/home.module.css";
-import { site } from "../site-config";
+import { site, businesses } from "../site-config";
+import { getJournalPosts, formatJournalDate } from "../lib/journal";
+
+// 検索結果のサイト名用。トップページにだけ出す。
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: site.shortName,
+  alternateName: [site.name, site.nameEn, site.reading].filter(Boolean),
+  inLanguage: "ja",
+  publisher: { "@id": `${site.url}/#organization` },
+};
+
+// 読みものの新着。0件のときは区画ごと出さない。
+const latestPosts = (await getJournalPosts()).slice(0, 3);
 ---
 
 <Base path="/">
@@ -16,14 +32,17 @@ import { site } from "../site-config";
 
   <section class={styles.hero}>
     <div class="container">
-      <h1 class={styles.heroTitle}>誰とも被らない自分を、<br />輝かせたい時に</h1>
+      <h1 class={styles.heroTitle}>
+        <span class={styles.heroKicker}>{site.shortName}｜{site.tagline}</span>
+        誰とも被らない自分を、<br />輝かせたい時に
+      </h1>
       <div class={styles.divider} aria-hidden="true">
         <span class={styles.dividerLine}></span>
         <span class={styles.dividerDiamond}></span>
         <span class={styles.dividerLine}></span>
       </div>
       <p class={styles.heroLead}>
-        株式会社Antyは、アンティーク調ハンドメイドアクセサリーの製作・販売と、ITシステムおよびソフトウェアプロダクトの技術支援。二つの事業を営んでいます。
+        株式会社Antyは、アンティーク調ハンドメイドアクセサリーの製作・販売と、ITシステムおよびソフトウェアプロダクトの技術顧問。二つの事業を営んでいます。
       </p>
     </div>
   </section>
@@ -59,7 +78,7 @@ import { site } from "../site-config";
       <div class={styles.businessGrid}>
         <div class={styles.businessCol}>
           <span class={styles.businessLabel}>Handmade accessory</span>
-          <h3 class={styles.businessTitle}>ハンドメイドアクセサリー事業</h3>
+          <h3 class={styles.businessTitle}>{businesses.accessory.businessName}</h3>
           <p class={styles.businessText}>
             「誰とも被らない自分を輝かせたい時のアンティーク調アクセサリー」をコンセプトに、パールやクリスタルを使用した右左で違うアシンメトリーな耳飾りを中心に、ネックレス、ブレスレット、ブローチ、ヘアアクセサリーを制作・販売しています。
           </p>
@@ -68,24 +87,24 @@ import { site } from "../site-config";
             <li>サージカルステンレス・16kgp・本ロジウムコーティング</li>
             <li>金属アレルギーの方向けにチタン・樹脂・14kgfもご用意</li>
           </ul>
-          <a class={`textLink ${styles.businessLink}`} href="/business/accessory/">
-            <span>アクセサリー事業の詳細 →</span>
+          <a class={`textLink ${styles.businessLink}`} href={businesses.accessory.path}>
+            <span>{businesses.accessory.name}の詳細 →</span>
           </a>
         </div>
         <div class={styles.businessDivider} aria-hidden="true"></div>
         <div class={styles.businessCol}>
           <span class={styles.businessLabel}>Technology</span>
-          <h3 class={styles.businessTitle}>テクノロジー事業</h3>
+          <h3 class={styles.businessTitle}>{businesses.technology.businessName}</h3>
           <p class={styles.businessText}>
             技術顧問・アドバイザリーを中心に、ITシステムとソフトウェアプロダクトのコンサルティング、開発、開発支援を行っています。つくるものの手前にある、決めごとの部分からご一緒します。
           </p>
           <ul class={styles.businessList}>
-            <li>技術顧問・アドバイザリー</li>
+            <li>{businesses.technology.name}</li>
             <li>技術選定とアーキテクチャの検討</li>
             <li>開発への参画、体制づくりの支援</li>
           </ul>
-          <a class={`textLink ${styles.businessLink}`} href="/business/technology/">
-            <span>テクノロジー事業の詳細 →</span>
+          <a class={`textLink ${styles.businessLink}`} href={businesses.technology.path}>
+            <span>{businesses.technology.name}の詳細 →</span>
           </a>
         </div>
       </div>
@@ -136,6 +155,37 @@ import { site } from "../site-config";
     </div>
   </section>
 
+  {
+    latestPosts.length > 0 && (
+      <section class={styles.journal}>
+        <div class={`container ${styles.journalGrid}`}>
+          <div>
+            <span class="eyebrow">Journal</span>
+            <h2 class="sectionTitle">読みもの</h2>
+            <p class={styles.journalText}>
+              素材のこと、つくること、売ること。手を動かしながら分かったことを書いています。
+            </p>
+            <a class={`textLink ${styles.journalLink}`} href="/journal/">
+              <span>読みもの一覧 →</span>
+            </a>
+          </div>
+          <ul class={styles.journalList}>
+            {latestPosts.map((post) => (
+              <li>
+                <a href={`/journal/${post.id}/`}>
+                  <time datetime={post.data.publishedAt.toISOString().slice(0, 10)}>
+                    {formatJournalDate(post.data.publishedAt)}
+                  </time>
+                  <span>{post.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
   <section class={styles.company} id="company">
     <div class={`container ${styles.companyGrid}`}>
       <div>
@@ -172,7 +222,13 @@ import { site } from "../site-config";
   <ContactCta
     eyebrow="Contact"
     title="お問い合わせ"
-    text="卸・ポップアップ出展のご相談、技術支援のご依頼、その他のお問い合わせはこちらから。アクセサリーのご注文についてのご質問は、各ストアからもお受けしています。"
+    text="卸・ポップアップ出展のご相談、技術顧問のご依頼、その他のお問い合わせはこちらから。アクセサリーのご注文についてのご質問は、各ストアからもお受けしています。"
     id="contact"
+    actions={[
+      { label: businesses.accessory.contactLabel, href: businesses.accessory.contactPath },
+      { label: businesses.technology.contactLabel, href: businesses.technology.contactPath },
+    ]}
   />
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
 </Base>

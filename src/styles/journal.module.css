@@ -1,0 +1,299 @@
+/* 読みもの一覧 */
+.index {
+  padding: 56px 0 96px;
+}
+
+.postList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 52em;
+}
+
+.postList li {
+  border-top: 1px solid var(--rule);
+}
+
+.postList li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 0 32px;
+}
+
+.post:hover {
+  text-decoration: none;
+}
+
+.post:hover .postTitle {
+  color: var(--brown);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-note);
+}
+
+.category {
+  color: var(--gold);
+}
+
+.postTitle {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  color: var(--heading);
+}
+
+.postDesc {
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--text-sub);
+}
+
+/* 記事 */
+.article {
+  padding: 48px 0 88px;
+}
+
+/* 本文幅は約760px */
+.column {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.title {
+  margin: 16px 0 0;
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.06em;
+  color: var(--heading);
+}
+
+.lead {
+  margin: 24px 0 0;
+  font-size: 15.5px;
+  line-height: 2.2;
+  color: var(--text-sub);
+}
+
+.body {
+  margin-top: 44px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 2.2;
+}
+
+.body :global(p) {
+  margin: 0;
+}
+
+.body :global(* + p),
+.body :global(* + ul),
+.body :global(* + ol),
+.body :global(* + table),
+.body :global(* + blockquote) {
+  margin-top: 24px;
+}
+
+.body :global(h2) {
+  margin: 64px 0 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: var(--heading);
+}
+
+.body :global(h3) {
+  margin: 44px 0 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: var(--heading);
+}
+
+.body :global(h2 + p),
+.body :global(h3 + p) {
+  margin-top: 16px;
+}
+
+.body :global(ul),
+.body :global(ol) {
+  margin-bottom: 0;
+  padding-left: 1.4em;
+}
+
+.body :global(li + li) {
+  margin-top: 6px;
+}
+
+.body :global(li::marker) {
+  color: var(--gold);
+}
+
+/* リンクは茶色に金の下線 */
+.body :global(a) {
+  color: var(--brown);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* 表は横スクロールさせず、列を詰めて画面幅に収める */
+.body :global(table) {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.body :global(th),
+.body :global(td) {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.body :global(th:last-child),
+.body :global(td:last-child) {
+  padding-right: 0;
+}
+
+.body :global(th) {
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-note);
+}
+
+.body :global(th:first-child) {
+  width: 24%;
+}
+
+.body :global(td:first-child) {
+  color: var(--heading);
+  font-weight: 500;
+}
+
+.body :global(td) {
+  color: var(--text-sub);
+}
+
+.body :global(blockquote) {
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 2.05;
+  color: var(--text-note);
+}
+
+.articleFoot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.updated {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-note);
+}
+
+@media (max-width: 599px) {
+  .index {
+    padding: 44px 0 64px;
+  }
+
+  .postTitle {
+    font-size: 18px;
+  }
+
+  .article {
+    padding: 36px 0 64px;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .body {
+    margin-top: 36px;
+    padding-top: 32px;
+    font-size: 15px;
+  }
+
+  .body :global(h2) {
+    margin-top: 52px;
+    padding-top: 32px;
+    font-size: 20px;
+  }
+
+  .body :global(h3) {
+    font-size: 17px;
+  }
+
+  .body :global(table) {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    padding: 12px 10px 12px 0;
+  }
+
+  .body :global(th) {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .body :global(th:first-child) {
+    width: 27%;
+  }
+
+  .body :global(blockquote) {
+    padding: 16px 18px;
+  }
+}

@@ -1,26 +1,25 @@
 ---
 import styles from "./Footer.module.css";
-import { site } from "../site-config";
+import { site, businesses } from "../site-config";
 
 // フッターは全ページ共通の内部リンクとして、事業詳細ページへ直接リンクする
 // （ヘッダーの「事業内容」はトップのセクション行きなので、ここが唯一の全ページ導線）
 const footerNav = [
   { href: "/", label: "TOP" },
-  { href: "/business/accessory/", label: "ハンドメイドアクセサリー事業" },
-  { href: "/business/technology/", label: "テクノロジー事業" },
+  { href: businesses.accessory.path, label: businesses.accessory.shortName },
+  { href: businesses.technology.path, label: businesses.technology.shortName },
+  { href: "/journal/", label: "読みもの" },
   { href: "/about/", label: "会社概要" },
   { href: "/contact/", label: "お問い合わせ" },
 ];
 
 const year = new Date().getFullYear();
 
-// 住所テキストはTOPのみ。アクセサリーページは直前の区画が #f5efe1 なので地色を紙色に揃える。
-const pathname = Astro.url.pathname;
-const showAddress = pathname === "/";
-const isPaper = pathname.startsWith("/business/accessory");
+// 住所テキストはTOPのみ。
+const showAddress = Astro.url.pathname === "/";
 ---
 
-<footer class={`${styles.footer} ${isPaper ? styles.paper : ""}`}>
+<footer class={styles.footer}>
   <div class={styles.inner}>
     <img
       class={styles.logo}

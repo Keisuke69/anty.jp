@@ -22,8 +22,11 @@ const organizationJsonLd = {
   // ページ側のJSON-LD（Serviceなど）から provider として参照できる共通ID
   "@id": `${site.url}/#organization`,
   name: site.name,
-  alternateName: site.nameEn,
-  url: site.url,
+  legalName: site.name,
+  // 空の値（reading が未設定など）は出力しない
+  alternateName: [site.shortName, site.nameEn, site.reading].filter(Boolean),
+  description: site.description,
+  url: `${site.url}/`,
   logo: `${site.url}/images/logo-anty.png`,
   // フォーム運用中は構造化データにもメールアドレスを載せない
   ...(contactFormEnabled ? {} : { email: site.email }),

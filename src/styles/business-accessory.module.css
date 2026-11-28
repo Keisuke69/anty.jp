@@ -145,6 +145,10 @@
   color: var(--text-sub);
 }
 
+.materialsLink {
+  margin-top: 24px;
+}
+
 /* 買える場所 */
 .buy {
   padding-bottom: 88px;

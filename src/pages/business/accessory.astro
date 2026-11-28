@@ -2,14 +2,22 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PageHeader from "../../components/PageHeader.astro";
+import Faq from "../../components/Faq.astro";
+import ContactCta from "../../components/ContactCta.astro";
 import styles from "../../styles/business-accessory.module.css";
-import { site } from "../../site-config";
+import { site, businesses } from "../../site-config";
+
+const biz = businesses.accessory;
+const description =
+  "Antyのハンドメイドアクセサリー。アンティーク調の他にないデザインで、右左で違うアシンメトリーなピアス・イヤリング、ネックレスをお作りしております。金属アレルギーの方向けのチタン・樹脂・14kgfの金具もご用意しております。";
+const materialsGuide = "/journal/metal-allergy-earring-materials/";
 
 // テクノロジー事業ページと同じ形式のService。Organization は Base.astro の @id を参照する
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "アンティーク調ハンドメイドアクセサリーの製作・販売",
+  name: `${biz.name}の製作・販売`,
+  description,
   serviceType: [
     "ハンドメイドアクセサリーの製作・販売",
     "アクセサリーの卸・お取り扱い",
@@ -17,26 +25,59 @@ const serviceJsonLd = {
   ],
   provider: { "@id": `${site.url}/#organization` },
   brand: { "@type": "Brand", name: site.shortName },
-  url: `${site.url}/business/accessory/`,
+  areaServed: "JP",
+  url: `${site.url}${biz.path}`,
 };
+
+// よくあるご質問。答えはこのページと会社情報に書いてある範囲にとどめる（価格や納期など未公開の条件は書かない）。
+const faqs = [
+  {
+    q: "金属アレルギーがあっても身に付けられますか。",
+    a: "金具はサージカルステンレス、16kgp、本ロジウムコーティングを基本に、金属アレルギーの方向けにチタン、樹脂のピアス・イヤリング、14kgfもご用意しております。すべての方に反応が出ないことをお約束するものではございませんので、素材をご確認のうえお選び下さい。",
+    link: { href: materialsGuide, label: "金具の素材の違いについて →" },
+  },
+  {
+    q: "金具をピアスからイヤリングなどに変更できますか。",
+    a: "金具の変更のご相談を承っております。公式オンラインストアよりお気軽にご連絡下さい。",
+    link: { href: site.store.url, label: `${site.store.name} ↗`, external: true },
+  },
+  {
+    q: "実物を見て選ぶことはできますか。",
+    a: "イベント出展やポップアップストアで、大きさや軽さを直接お手に取ってご覧頂けます。出展の予定はInstagramでお知らせしております。",
+    link: {
+      href: site.instagram.url,
+      label: `Instagram ${site.instagram.handle} ↗`,
+      external: true,
+    },
+  },
+  {
+    q: "どこで購入できますか。",
+    a: `公式オンラインストア（${site.store.domainLabel}）のほか、${site.shops.map((shop) => shop.name).join("、")}でもご覧頂けます。`,
+  },
+  {
+    q: "店舗での取り扱いや、イベントへの出展を相談できますか。",
+    a: "店舗でのお取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談を承っております。お問い合わせフォームよりご連絡下さい。",
+    link: { href: biz.contactPath, label: `${biz.contactLabel} →` },
+  },
+];
 ---
 
 <Base
-  title="ハンドメイドアクセサリー事業｜アンティーク調のピアス・イヤリング"
-  description="アンティーク風の他にないデザインで、16kgpや本ロジウムコーティングを使用したピアス、イヤリング、ネックレスをお作りしております。金属アレルギーの方向けのチタン・樹脂・14kgfも多数ご用意しております。"
-  path="/business/accessory/"
+  title={`${biz.name}｜アシンメトリーなピアス・イヤリング`}
+  description={description}
+  path={biz.path}
 >
   <Breadcrumb
     items={[
       { label: "TOP", href: "/" },
       { label: "事業内容", href: "/#business" },
-      { label: "ハンドメイドアクセサリー" },
+      { label: biz.shortName },
     ]}
   />
 
   <PageHeader
     eyebrow="Handmade accessory"
-    title="ハンドメイドアクセサリー事業"
+    title={biz.name}
     lead="「誰とも被らない自分を輝かせたい時のアンティーク調アクセサリー」をコンセプトに、パールやクリスタルを使用した右左で違うアシンメトリーなデザインの耳飾り等を制作しております。インポートのボタンを使用したブローチやヘアアクセサリー、ネックレス、ブレスレット等もご用意しております。"
   />
 
@@ -144,6 +185,9 @@ const serviceJsonLd = {
         <p class={styles.materialsText}>
           輝きが長持ちし、アレルギー反応も出にくい素材を選んでおります。金属アレルギーの方向けの金具も種類多数ご用意ございますので、お気軽にご連絡下さい。
         </p>
+        <a class={`textLink ${styles.materialsLink}`} href={materialsGuide}>
+          <span>金具の素材の違いと選び方 →</span>
+        </a>
       </div>
       <dl class="defList">
         <div>
@@ -243,6 +287,15 @@ const serviceJsonLd = {
       </div>
     </div>
   </section>
+
+  <Faq items={faqs} />
+
+  <ContactCta
+    eyebrow="For shops & events"
+    title={biz.contactLabel}
+    text="店舗でのお取り扱い、イベントやポップアップへの出展、アクセサリーパーツの卸についてのご相談を承っております。内容が固まっていない段階でも、お気軽にご連絡下さい。"
+    actions={[{ label: "お取り扱い・出展について相談する", href: biz.contactPath }]}
+  />
 
   <script
     is:inline

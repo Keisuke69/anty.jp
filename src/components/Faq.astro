@@ -1,0 +1,63 @@
+---
+import styles from "./Faq.module.css";
+
+// よくあるご質問。表示と FAQPage の構造化データを同じ配列から出して、内容がずれないようにする。
+// 答えは常に表示する（開閉式にしない）。
+interface FaqItem {
+  q: string;
+  a: string;
+  link?: { href: string; label: string; external?: boolean };
+}
+
+interface Props {
+  items: FaqItem[];
+  eyebrow?: string;
+  title?: string;
+  // 淡い区画色の帯にする（前後の区画の地色に合わせて切り替える）
+  band?: boolean;
+}
+
+const { items, eyebrow = "FAQ", title = "よくあるご質問", band = false } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+---
+
+<section class={`${styles.faq} ${band ? styles.band : ""}`}>
+  <div class={`container ${styles.grid}`}>
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="sectionTitle">{title}</h2>
+    </div>
+    <dl class={styles.list}>
+      {
+        items.map((item) => (
+          <div class={styles.item}>
+            <dt class={styles.question}>{item.q}</dt>
+            <dd class={styles.answer}>
+              <p>{item.a}</p>
+              {item.link && (
+                <a
+                  class={`textLink ${styles.link}`}
+                  href={item.link.href}
+                  target={item.link.external ? "_blank" : undefined}
+                  rel={item.link.external ? "noopener" : undefined}
+                >
+                  <span>{item.link.label}</span>
+                </a>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
