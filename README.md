@@ -60,24 +60,29 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 - 各ページの本文は上の表のファイルに直接書いています。文章を直すならそこです。
 - 色、余白、フォントは `src/styles/globals.css` の `:root` にまとめてあります。ページごとのスタイルは `src/styles/*.module.css`、コンポーネントのスタイルは `src/components/*.module.css` です（CSS Modules）。
-- 画像は `public/images/` に置き、`/images/ファイル名` で参照します。
-- ページを増やすときは `src/pages/<パス>.astro` を作り、`src/pages/sitemap.xml.ts` の一覧と、必要なら `src/site-config.ts` の `nav` にも追加してください。
+- 本文に載せる写真とロゴは `src/assets/` に置き、`astro:assets` の `<Image>` で読み込みます。ビルド時に WebP へ変換し、画面幅に合わせた大きさ（srcset）を書き出します。OG画像と構造化データ用のロゴだけは URL を固定したいので `public/images/` に置いています。
+- ページを増やすときは `src/pages/<パス>.astro` を作り、必要なら `src/site-config.ts` の `nav` にも追加してください。サイトマップには自動で載ります。
+- よくあるご質問は `src/components/Faq.astro` に配列を渡すと、画面の表示と構造化データ（FAQPage）の両方が出ます。内容は各事業ページの `faqs` を直してください。
 
 ## SEO
 
 - `src/components/BaseHead.astro` でタイトル、ディスクリプション、canonical、OGP を出力しています。各ページは `Base.astro` に `title` `description` `path` を渡すだけです。
 - `Organization` の構造化データは `src/layouts/Base.astro` にあります。
-- `sitemap.xml` は `src/pages/sitemap.xml.ts` から生成しています。`robots.txt` は `public/robots.txt` の静的ファイルです。
+- 事業ページには `Service` と `FAQPage`、トップページには `WebSite` の構造化データを出しています。
+- サイトマップは `@astrojs/sitemap` がビルド時に `sitemap-index.xml` として自動生成します（旧 `/sitemap.xml` からは301）。`robots.txt` は `public/robots.txt` の静的ファイルです。
+- ヘッダーのナビから二つの事業ページへ直接リンクし、「お問い合わせ」は枠つきのボタンにしています。各事業ページの末尾には問い合わせ帯（`ContactCta.astro`）を置いています。
+- 旧URLの301は `public/_redirects`（Cloudflare）と `vercel.json`（Vercel）の両方に書いています。
 
 ## アクセス解析（Google Analytics）
 
 - GA4 のタグ（gtag スニペット）は `src/layouts/Base.astro` に直接書いています。測定 ID は `src/site-config.ts` の `gaId` にまとめてあります。
 - タグが入るのは本番ビルド（`pnpm build`）だけです。`pnpm dev` では出力しないので、開発中のアクセスは計測されません。
 - `gaId` を空にすると、タグごと出力されなくなります。
+- 送信完了ページ（`/contact/thanks/`）を表示すると、GA4 に `generate_lead` イベントを送ります。GA4 の管理画面でこのイベントをキーイベントに設定すると、問い合わせ件数と流入元を追えます。SSGform の「送信後転送URL」が設定されていることが前提です。
 - ページ間の移動は毎回フルリロードなので、どのページでも通常の page_view が送信されます。GA4 の拡張計測機能（履歴の変更に基づくページの変更）には依存していません。
 
 ## Search Console
 
 - 所有権の確認は2通りあります。ドメインごとまとめて確認できる DNS の TXT レコード（Vercel で使っているドメインの DNS に追加）のほうが堅く、コードの変更も要りません。
 - meta タグで確認する場合は、Search Console が発行した確認コードを `src/site-config.ts` の `googleSiteVerification` に入れて再デプロイします。空のままなら meta タグは出力されません。確認が済んだあとも、外すと所有権が失われるので入れたままにしてください。
-- 登録するサイトマップは `https://anty.jp/sitemap.xml` です。
+- 登録するサイトマップは `https://anty.jp/sitemap-index.xml` です。

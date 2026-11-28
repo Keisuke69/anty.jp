@@ -1,0 +1,51 @@
+---
+import styles from "./Faq.module.css";
+
+// よくあるご質問。画面の表示と構造化データ（FAQPage）を同じ配列から出して内容を一致させる。
+interface Item {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title?: string;
+  lead?: string;
+  items: Item[];
+}
+
+const { title = "よくあるご質問", lead, items } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+---
+
+<section class={styles.faq}>
+  <div class={`container ${styles.grid}`}>
+    <div>
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sectionTitle">{title}</h2>
+      {lead && <p class={styles.lead}>{lead}</p>}
+      <a class={`textLink ${styles.link}`} href="/contact/">
+        <span>ほかのご質問はお問い合わせフォームへ →</span>
+      </a>
+    </div>
+    <div class={styles.list}>
+      {
+        items.map((item) => (
+          <div class={styles.item}>
+            <h3 class={styles.question}>{item.q}</h3>
+            <p class={styles.answer}>{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

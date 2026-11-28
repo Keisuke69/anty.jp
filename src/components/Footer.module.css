@@ -4,10 +4,6 @@
   border-top: 1px solid var(--rule);
 }
 
-.footer.paper {
-  background: var(--paper);
-}
-
 .inner {
   max-width: var(--container);
   margin-inline: auto;

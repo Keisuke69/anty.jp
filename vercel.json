@@ -5,6 +5,11 @@
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
+    },
+    {
+      "source": "/business/handmade",
+      "destination": "/business/accessory/",
+      "permanent": true
     }
   ]
 }

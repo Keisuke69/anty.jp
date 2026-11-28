@@ -1,7 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
+import { Image } from "astro:assets";
 import PageHeader from "../../components/PageHeader.astro";
+import ContactCta from "../../components/ContactCta.astro";
+import Faq from "../../components/Faq.astro";
+import photoCardsFour from "../../assets/photo-cards-four.jpg";
+import photoCardsThree from "../../assets/photo-cards-three.jpg";
+import photoDetailGold from "../../assets/photo-detail-gold.jpg";
+import photoBooth from "../../assets/photo-booth.jpg";
 import styles from "../../styles/business-accessory.module.css";
 import { site } from "../../site-config";
 
@@ -15,10 +22,37 @@ const serviceJsonLd = {
     "アクセサリーの卸・お取り扱い",
     "イベント出展・ポップアップストア",
   ],
+  description:
+    "パールやクリスタルを使用した、右左で違うアシンメトリーなデザインのピアス・イヤリングを中心に、ネックレス、ブレスレット、ブローチ、ヘアアクセサリーを製作・販売。金属アレルギーの方向けの金具もご用意しています。",
   provider: { "@id": `${site.url}/#organization` },
   brand: { "@type": "Brand", name: site.shortName },
+  areaServed: { "@type": "Country", name: "日本" },
   url: `${site.url}/business/accessory/`,
 };
+
+// このページの本文と、お問い合わせページの案内に書いてある範囲でまとめたQ&A
+const faqs = [
+  {
+    q: "金属アレルギーでも身に付けられますか？",
+    a: "金具にはサージカルステンレス、16kgp、本ロジウムコーティングなど、アレルギー反応の出にくい素材を選んでおります。金属アレルギーの方向けに、チタン、樹脂ピアス・イヤリング、14kgfの金具もご用意しておりますので、お気軽にご相談下さい。",
+  },
+  {
+    q: "ピアスをイヤリングに変更できますか？",
+    a: "金具の変更のご相談を承っております。公式オンラインストア、またはお問い合わせフォームからご連絡下さい。",
+  },
+  {
+    q: "どこで購入できますか？",
+    a: "公式オンラインストア（store.anty.jp）のほか、minne、Creemaでご購入頂けます。在庫のある作品は公式オンラインストアをご覧下さい。",
+  },
+  {
+    q: "実物を見て選ぶことはできますか？",
+    a: "イベント出展やポップアップストアで、大きさや軽さを直接お手に取ってご覧頂けます。出展の予定はInstagram（@anty.accessory）でお知らせしております。",
+  },
+  {
+    q: "店舗での取り扱いや、イベント出店の相談はできますか？",
+    a: "店舗でのお取り扱い、イベント・ポップアップへの出店、アクセサリーパーツの卸のご相談を承っております。お問い合わせフォームからご連絡下さい。数日以内にご返信します。",
+  },
+];
 ---
 
 <Base
@@ -43,12 +77,14 @@ const serviceJsonLd = {
   <section class={styles.photoBand}>
     <div class="container">
       <div class="frame">
-        <img
-          src="/images/photo-cards-four.jpg"
+        <Image
+          src={photoCardsFour}
           alt="同じ形のアシンメトリーな耳飾りを、シルバー・黒・ゴールド・パールの四色で並べた台紙"
-          width="1600"
-          height="1600"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 1279px) 100vw, 1112px"
+          quality={70}
           class={styles.photoWide}
+          loading="eager"
           fetchpriority="high"
         />
       </div>
@@ -103,25 +139,25 @@ const serviceJsonLd = {
             </p>
           </div>
           <div class="frame frame--soft">
-            <img
-              src="/images/photo-cards-three.jpg"
+            <Image
+              src={photoCardsThree}
               alt="透かしの飾りと粒の輪を対にしたアシンメトリーな耳飾り。シルバー、ゴールド、白い雫の三色"
-              width="1400"
-              height="1400"
+              widths={[480, 720, 960, 1400]}
+              sizes="(max-width: 899px) 100vw, 560px"
+              quality={70}
               class={styles.workPhoto}
-              loading="lazy"
             />
           </div>
         </article>
         <article class={styles.work}>
           <div class="frame frame--soft">
-            <img
-              src="/images/photo-detail-gold.jpg"
+            <Image
+              src={photoDetailGold}
               alt="金の花座にコットンパールを据え、クリスタルと細い鎖を垂らした耳飾り"
-              width="1600"
-              height="2131"
+              widths={[480, 720, 960, 1400]}
+              sizes="(max-width: 899px) 100vw, 560px"
+              quality={70}
               class={`${styles.workPhoto} ${styles.workPhotoGold}`}
-              loading="lazy"
             />
           </div>
           <div class={styles.workText}>
@@ -212,13 +248,13 @@ const serviceJsonLd = {
   <section class={styles.meet}>
     <div class={`container ${styles.meetGrid}`}>
       <div class="frame frame--soft">
-        <img
-          src="/images/photo-booth.jpg"
+        <Image
+          src={photoBooth}
           alt="イベント出展のブース。金の織物を背景に、耳飾りとネックレスを並べた台"
-          width="1400"
-          height="1867"
+          widths={[480, 720, 960, 1400]}
+          sizes="(max-width: 899px) 100vw, 560px"
+          quality={70}
           class={styles.meetPhoto}
-          loading="lazy"
         />
       </div>
       <div>
@@ -243,6 +279,16 @@ const serviceJsonLd = {
       </div>
     </div>
   </section>
+
+  <Faq
+    lead="素材やご購入、お取り扱いについて、よくいただくご質問です。"
+    items={faqs}
+  />
+
+  <ContactCta
+    title="卸・お取り扱い、出展のご相談"
+    text="店舗でのお取り扱い、イベント・ポップアップへの出店、アクセサリーパーツの卸のご相談を承っております。金具の変更やアレルギー対応など、作品についてのご質問もお気軽にどうぞ。"
+  />
 
   <script
     is:inline

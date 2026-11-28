@@ -12,9 +12,11 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
+  // ページ表示時にGA4へ送るイベント名（送信完了ページの generate_lead など）
+  gaEvent?: string;
 }
 
-const { title, description, path, noindex, ogImage, ogImageAlt } = Astro.props;
+const { title, description, path, noindex, ogImage, ogImageAlt, gaEvent } = Astro.props;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -23,6 +25,7 @@ const organizationJsonLd = {
   "@id": `${site.url}/#organization`,
   name: site.name,
   alternateName: site.nameEn,
+  description: site.description,
   url: site.url,
   logo: `${site.url}/images/logo-anty.png`,
   // フォーム運用中は構造化データにもメールアドレスを載せない
@@ -49,6 +52,19 @@ const organizationJsonLd = {
   ],
 };
 
+// 検索結果に出るサイト名をGoogleに伝える。トップページにだけ出力する。
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  alternateName: [site.shortName, site.nameEn],
+  url: `${site.url}/`,
+  inLanguage: "ja",
+  publisher: { "@id": `${site.url}/#organization` },
+};
+const isHome = Astro.url.pathname === "/";
+
 // 開発中のアクセスをGA4に混ぜたくないので、本番ビルドのときだけタグを出す。
 const enableAnalytics = import.meta.env.PROD && Boolean(site.gaId);
 ---
@@ -65,6 +81,11 @@ const enableAnalytics = import.meta.env.PROD && Boolean(site.gaId);
     <Footer />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
     {
+      isHome && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+      )
+    }
+    {
       enableAnalytics && (
         <script
           is:inline
@@ -75,13 +96,14 @@ const enableAnalytics = import.meta.env.PROD && Boolean(site.gaId);
     }
     {
       enableAnalytics && (
-        <script is:inline define:vars={{ gaId: site.gaId }}>
+        <script is:inline define:vars={{ gaId: site.gaId, gaEvent: gaEvent ?? "" }}>
           window.dataLayer = window.dataLayer || [];
           function gtag() {
             dataLayer.push(arguments);
           }
           gtag("js", new Date());
           gtag("config", gaId);
+          if (gaEvent) gtag("event", gaEvent);
         </script>
       )
     }

@@ -1,13 +1,17 @@
 ---
 import styles from "./PageHeader.module.css";
 
+// ctaLabel を渡すと、リード文の下にお問い合わせへのボタンを出す（事業ページの冒頭用）。
 interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaNote?: string;
 }
 
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, lead, ctaLabel, ctaHref = "/contact/", ctaNote } = Astro.props;
 ---
 
 <section class={styles.pageHeader}>
@@ -15,5 +19,15 @@ const { eyebrow, title, lead } = Astro.props;
     <span class="eyebrow">{eyebrow}</span>
     <h1 class={styles.title}>{title}</h1>
     {lead && <p class={styles.lead}>{lead}</p>}
+    {
+      ctaLabel && (
+        <div class={styles.actions}>
+          <a class="button button--solid" href={ctaHref}>
+            {ctaLabel}
+          </a>
+          {ctaNote && <span class={styles.note}>{ctaNote}</span>}
+        </div>
+      )
+    }
   </div>
 </section>

@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import ContactCta from "../../components/ContactCta.astro";
+import Faq from "../../components/Faq.astro";
 import styles from "../../styles/business-technology.module.css";
 import { site } from "../../site-config";
 
@@ -62,7 +63,7 @@ const strengths = [
 const flow = [
   {
     title: "お問い合わせ",
-    text: "メールで概要をお知らせください。現時点で決まっていないことがあっても構いません。",
+    text: "お問い合わせフォームから概要をお知らせください。現時点で決まっていないことがあっても構いません。数日以内にご返信します。",
   },
   {
     title: "打ち合わせ",
@@ -88,20 +89,74 @@ const areas = [
   "エンジニア向けプロダクト・イベントの企画支援",
 ];
 
+// ご相談のきっかけになりやすい状況。「できること」「これまでの経験」に書いた範囲の言い換えにとどめる。
+const cases = [
+  {
+    title: "社内にCTOや技術責任者がいない",
+    text: "経営判断に技術の視点が必要なとき、技術顧問として継続的に関わります。開発会社からの提案や見積りに対するセカンドオピニオンにも対応します。",
+  },
+  {
+    title: "技術選定やアーキテクチャに不安がある",
+    text: "事業のフェーズに合った技術選定、クラウドアーキテクチャの設計とレビュー、既存システムの見直しを、判断の根拠から一緒に整理します。",
+  },
+  {
+    title: "エンジニア組織をこれから立ち上げる",
+    text: "一人目のエンジニア採用から、育成、メンタリング、マネジメントの進め方まで。組織づくりの相談相手になります。",
+  },
+  {
+    title: "生成AIを開発に取り入れたい",
+    text: "AIエージェントを活用した少人数開発を実践している立場から、生成AIを前提とした開発体制づくりを支援します。",
+  },
+];
+
+const faqs = [
+  {
+    q: "要件や依頼内容が固まっていない段階でも相談できますか？",
+    a: "はい、ご相談いただけます。体制づくりの相談から短期の技術レビューまで、まずは今のご状況をうかがい、関わり方と範囲をご相談のうえで決めています。",
+  },
+  {
+    q: "どのような契約のかたちがありますか？",
+    a: "継続的な技術顧問・アドバイザリー契約のほか、単発のご相談、開発チームに入っての支援に対応しています。必要な工程に必要なかたちで関わります。",
+  },
+  {
+    q: "技術顧問はどのように進めますか？",
+    a: "週次または隔週の定例と、チャットでの随時相談を基本にしています。打ち合わせはオンライン、対面のどちらでも可能です。",
+  },
+  {
+    q: "どのような規模・業種の会社が対象ですか？",
+    a: "創業初期のスタートアップなど、数人から数十人規模の組織への支援が中心です。エンジニア向けのプロダクトやクラウドインフラ領域の事業者のほか、エンジニアリングを本業としない企業の新規事業も支援してきました。",
+  },
+  {
+    q: "開発だけを依頼することはできますか？",
+    a: "技術顧問・アドバイザリーが中心ですが、Webサービスや業務システムの開発、開発チームへの参画、設計・コードレビューもお引き受けしています。",
+  },
+  {
+    q: "費用はどのように決まりますか？",
+    a: "お打ち合わせで課題とご要望をうかがったうえで、進め方、期間、費用をまとめてご提案します。内容にご納得いただいてから契約し、着手します。",
+  },
+];
+
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "技術顧問・アドバイザリー・開発支援",
+  description:
+    "技術顧問・アドバイザリーを中心に、技術戦略、アーキテクチャ、エンジニア組織づくり、生成AIを前提とした開発体制を支援。コンサルティング、開発、開発支援にも対応します。",
   serviceType: services.map((service) => service.title),
   // Base.astro が出力する Organization を @id で参照する
   provider: { "@id": `${site.url}/#organization` },
+  areaServed: { "@type": "Country", name: "日本" },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    serviceUrl: `${site.url}/contact/`,
+  },
   url: `${site.url}/business/technology/`,
 };
 ---
 
 <Base
-  title="テクノロジー事業｜技術顧問・アドバイザリー・開発支援"
-  description="株式会社Antyのテクノロジー事業。技術顧問・アドバイザリーを中心に、ITシステムとソフトウェアプロダクトのコンサルティング、開発、開発支援を行っています。"
+  title="技術顧問・アドバイザリー｜スタートアップの技術戦略と開発支援"
+  description="スタートアップの取締役CTOや外資系クラウドベンダーのソリューションアーキテクトを経験した技術者が、技術顧問・アドバイザリーとして技術戦略、アーキテクチャ、エンジニア組織づくり、生成AIを前提とした開発を支援します。横浜拠点、オンライン対応。"
   path="/business/technology/"
   ogImage="/images/og-image-technology.jpg"
   ogImageAlt="株式会社Antyのテクノロジー事業。技術顧問・アドバイザリー・開発支援"
@@ -110,14 +165,16 @@ const serviceJsonLd = {
     items={[
       { label: "TOP", href: "/" },
       { label: "事業内容", href: "/#business" },
-      { label: "テクノロジー" },
+      { label: "技術顧問・開発支援" },
     ]}
   />
 
   <PageHeader
     eyebrow="Technology"
-    title="テクノロジー事業"
-    lead="技術顧問・アドバイザリーを中心に、ITシステムとソフトウェアプロダクトのコンサルティング、開発、開発支援を行っています。手を動かしてつくる仕事を続けている立場から、決めごとの段階からご一緒します。"
+    title="技術顧問・アドバイザリー／開発支援"
+    lead="株式会社Antyのテクノロジー事業は、技術顧問・アドバイザリーを中心に、ITシステムとソフトウェアプロダクトのコンサルティング、開発、開発支援を行っています。手を動かしてつくる仕事を続けている立場から、決めごとの段階からご一緒します。"
+    ctaLabel="技術の相談をする →"
+    ctaNote="要件が固まっていない段階でもご相談いただけます。数日以内にご返信します。"
   />
 
   <section class={styles.services}>
@@ -145,6 +202,28 @@ const serviceJsonLd = {
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class={styles.cases}>
+    <div class="container">
+      <div class={`sectionHead ${styles.casesHead}`}>
+        <span class="eyebrow">When to ask</span>
+        <h2 class="sectionTitle">こんなときにご相談ください</h2>
+      </div>
+      <div class={styles.strengthGrid}>
+        {
+          cases.map((item) => (
+            <div class={styles.strength}>
+              <h3 class={styles.strengthTitle}>{item.title}</h3>
+              <p class={styles.strengthText}>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class={styles.casesLink}>
+        <a class="textLink" href="/contact/"><span>当てはまる状況があれば、フォームからご相談ください →</span></a>
+      </p>
     </div>
   </section>
 
@@ -214,6 +293,11 @@ const serviceJsonLd = {
       </dl>
     </div>
   </section>
+
+  <Faq
+    lead="技術顧問・アドバイザリーや開発のご相談で、よくいただくご質問です。"
+    items={faqs}
+  />
 
   <ContactCta
     title="技術のご相談"

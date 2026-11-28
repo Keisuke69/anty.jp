@@ -1,3 +1,6 @@
 # Cloudflare Workers（静的アセット配信）用のリダイレクト。Vercel では vercel.json の redirects が同じ役割を担う。
 # sitemap は @astrojs/sitemap の導入で sitemap-index.xml に変わった。Search Console の登録済みURLを生かすための301。
 /sitemap.xml /sitemap-index.xml 301
+# 旧URL。astro.config.ts の redirects は meta refresh のHTMLを書き出すだけなので、評価を引き継げる301をここでも返す。
+/business/handmade /business/accessory/ 301
+/business/handmade/ /business/accessory/ 301

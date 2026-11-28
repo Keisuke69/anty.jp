@@ -5,7 +5,7 @@ export const site = {
   shortName: "Anty",
   url: "https://anty.jp",
   description:
-    "株式会社Antyは、アンティーク調ハンドメイドアクセサリーの製作・販売と、ITシステム・ソフトウェアプロダクトの技術支援を行っています。パールやクリスタルを使用した、右左で違うアシンメトリーな耳飾りをつくっています。",
+    "株式会社Anty（横浜市）は、アンティーク調ハンドメイドアクセサリーの製作・販売と、技術顧問・アドバイザリーを中心としたITシステム・ソフトウェアプロダクトの技術支援を行っています。卸・お取り扱い、技術のご相談はお問い合わせフォームから承ります。",
   // 問い合わせ先メールアドレス。contactFormAction が空の間だけサイトに表示されるフォールバック。
   email: "corporate@anty.jp",
   // お問い合わせフォームの送信先URL。SSGform や Formspree などのフォーム受付サービスで
@@ -67,10 +67,12 @@ export const site = {
 // フォーム運用中かどうか。表示の切り替えはすべてこのフラグを見る。
 export const contactFormEnabled = Boolean(site.contactFormAction);
 
-// ヘッダー・フッター共通のナビ。「事業内容」はトップの事業セクションへ送る。
-export const nav = [
-  { href: "/", label: "TOP" },
-  { href: "/#business", label: "事業内容" },
+// ヘッダーのナビ。TOPへはロゴから戻れるので、そのぶん二つの事業ページへ直接リンクする
+// （全ページからの内部リンクになり、検索エンジンにも利用者にも事業ページが伝わりやすい）。
+// cta: true の項目はボタンとして目立たせる。
+export const nav: { href: string; label: string; cta?: boolean }[] = [
+  { href: "/business/accessory/", label: "アクセサリー" },
+  { href: "/business/technology/", label: "技術顧問・開発支援" },
   { href: "/about/", label: "会社概要" },
-  { href: "/contact/", label: "お問い合わせ" },
+  { href: "/contact/", label: "お問い合わせ", cta: true },
 ];

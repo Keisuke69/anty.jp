@@ -1,9 +1,10 @@
 ---
 import styles from "./Footer.module.css";
+import { Image } from "astro:assets";
 import { site } from "../site-config";
+import logo from "../assets/logo-anty.png";
 
-// フッターは全ページ共通の内部リンクとして、事業詳細ページへ直接リンクする
-// （ヘッダーの「事業内容」はトップのセクション行きなので、ここが唯一の全ページ導線）
+// フッターは全ページ共通の内部リンクとして、事業詳細ページへ正式名称でリンクする
 const footerNav = [
   { href: "/", label: "TOP" },
   { href: "/business/accessory/", label: "ハンドメイドアクセサリー事業" },
@@ -14,22 +15,13 @@ const footerNav = [
 
 const year = new Date().getFullYear();
 
-// 住所テキストはTOPのみ。アクセサリーページは直前の区画が #f5efe1 なので地色を紙色に揃える。
-const pathname = Astro.url.pathname;
-const showAddress = pathname === "/";
-const isPaper = pathname.startsWith("/business/accessory");
+// 住所テキストはTOPのみ。
+const showAddress = Astro.url.pathname === "/";
 ---
 
-<footer class={`${styles.footer} ${isPaper ? styles.paper : ""}`}>
+<footer class={styles.footer}>
   <div class={styles.inner}>
-    <img
-      class={styles.logo}
-      src="/images/logo-anty.png"
-      alt="株式会社Anty"
-      width="1032"
-      height="466"
-      loading="lazy"
-    />
+    <Image class={styles.logo} src={logo} alt="株式会社Anty" width={232} densities={[1, 2]} />
     {
       showAddress && (
         <p class={styles.address}>

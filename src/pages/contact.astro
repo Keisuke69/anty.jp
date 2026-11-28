@@ -40,8 +40,8 @@ const checklist = contactFormEnabled
 ---
 
 <Base
-  title="お問い合わせ"
-  description="株式会社Antyへのお問い合わせ。商品・卸のご相談、システム開発や技術支援のご相談は、こちらのページから承っています。"
+  title="お問い合わせ｜技術顧問・開発のご相談、卸・お取り扱い"
+  description="株式会社Antyへのお問い合わせフォーム。技術顧問・アドバイザリーや開発のご相談、アクセサリーの卸・お取り扱い・出店のご相談を承っています。数日以内にご返信します。"
   path="/contact/"
 >
   <Breadcrumb items={[{ label: "TOP", href: "/" }, { label: "お問い合わせ" }]} />
@@ -51,7 +51,7 @@ const checklist = contactFormEnabled
     title="お問い合わせ"
     lead={
       contactFormEnabled
-        ? "どちらの事業についても、下のフォームから承っています。数日以内にご返信します。"
+        ? "技術顧問・開発のご相談も、アクセサリーの卸・お取り扱いのご相談も、下のフォームから承っています。内容が固まっていなくても構いません。数日以内にご返信します。"
         : "どちらの事業についても、メールで承っています。数日以内にご返信します。"
     }
   />
@@ -105,7 +105,16 @@ const checklist = contactFormEnabled
               <label for="contact-message">
                 お問い合わせ内容<span class={styles.required}>必須</span>
               </label>
-              <textarea id="contact-message" name="message" rows="8" required />
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="8"
+                required
+                aria-describedby="contact-message-hint"
+              />
+              <p id="contact-message-hint" class={styles.hint}>
+                箇条書きや一言でも構いません。お困りごとやご要望、ご希望の時期などをお書きください。
+              </p>
             </div>
             {/* スパムボット向けの罠。人間には見えない欄で、入力されていたら弾く */}
             <div class={styles.trap} aria-hidden="true">

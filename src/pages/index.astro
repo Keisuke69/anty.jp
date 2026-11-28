@@ -2,17 +2,12 @@
 import Base from "../layouts/Base.astro";
 import ContactCta from "../components/ContactCta.astro";
 import styles from "../styles/home.module.css";
+import { Image } from "astro:assets";
 import { site } from "../site-config";
+import photoDetailGold from "../assets/photo-detail-gold.jpg";
 ---
 
 <Base path="/">
-  <link
-    slot="head"
-    rel="preload"
-    href="/images/photo-detail-gold.jpg"
-    as="image"
-    fetchpriority="high"
-  />
 
   <section class={styles.hero}>
     <div class="container">
@@ -31,12 +26,14 @@ import { site } from "../site-config";
   <section class={styles.photoBand}>
     <div class="container">
       <div class="frame">
-        <img
-          src="/images/photo-detail-gold.jpg"
+        <Image
+          src={photoDetailGold}
           alt="金の花座にコットンパールを据え、クリスタルとパールの房を重ねたアシンメトリーな耳飾り"
-          width="1600"
-          height="2131"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 1279px) 100vw, 1112px"
+          quality={70}
           class={styles.photoWide}
+          loading="eager"
           fetchpriority="high"
         />
       </div>
@@ -69,7 +66,7 @@ import { site } from "../site-config";
             <li>金属アレルギーの方向けにチタン・樹脂・14kgfもご用意</li>
           </ul>
           <a class={`textLink ${styles.businessLink}`} href="/business/accessory/">
-            <span>アクセサリー事業の詳細 →</span>
+            <span>ハンドメイドアクセサリー事業の詳細 →</span>
           </a>
         </div>
         <div class={styles.businessDivider} aria-hidden="true"></div>
@@ -85,7 +82,7 @@ import { site } from "../site-config";
             <li>開発への参画、体制づくりの支援</li>
           </ul>
           <a class={`textLink ${styles.businessLink}`} href="/business/technology/">
-            <span>テクノロジー事業の詳細 →</span>
+            <span>技術顧問・開発支援の詳細 →</span>
           </a>
         </div>
       </div>

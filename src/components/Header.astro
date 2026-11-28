@@ -1,28 +1,23 @@
 ---
+import { Image } from "astro:assets";
 import styles from "./Header.module.css";
 import { nav } from "../site-config";
+import logo from "../assets/logo-anty.png";
 
-// 現在ページに該当するナビ項目を濃い茶で示す（事業詳細ページでは「事業内容」）
+// 現在ページに該当するナビ項目を濃い茶で示す
 const pathname = Astro.url.pathname;
-const activeLabel = pathname.startsWith("/business")
-  ? "事業内容"
-  : pathname.startsWith("/about")
-    ? "会社概要"
-    : pathname.startsWith("/contact")
-      ? "お問い合わせ"
-      : pathname === "/"
-        ? "TOP"
-        : null;
+const isActive = (href: string) => pathname.startsWith(href);
 ---
 
 <header class={styles.header}>
   <a href="/" aria-label="株式会社Anty トップへ">
-    <img
+    <Image
       class={styles.logo}
-      src="/images/logo-anty.png"
+      src={logo}
       alt="株式会社Anty"
-      width="1032"
-      height="466"
+      width={364}
+      densities={[1, 2]}
+      loading="eager"
     />
   </a>
   <nav class={styles.nav} aria-label="メインナビゲーション">
@@ -32,8 +27,8 @@ const activeLabel = pathname.startsWith("/business")
           <li>
             <a
               href={item.href}
-              class={item.label === activeLabel ? styles.active : undefined}
-              aria-current={item.label === activeLabel ? "page" : undefined}
+              class:list={[isActive(item.href) && styles.active, item.cta && styles.cta]}
+              aria-current={isActive(item.href) ? "page" : undefined}
             >
               {item.label}
             </a>

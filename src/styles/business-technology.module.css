@@ -59,6 +59,24 @@
   padding-bottom: 0;
 }
 
+/* こんなときにご相談ください（強みと同じ2列の罫線グリッドを使う） */
+.cases {
+  padding: 0 0 80px;
+}
+
+.casesHead {
+  margin-bottom: 40px;
+}
+
+.cases .strengthGrid {
+  margin-top: 0;
+}
+
+.casesLink {
+  margin: 36px 0 0;
+  text-align: center;
+}
+
 /* これまでの経験 */
 .experience {
   padding: 88px 0;
@@ -213,6 +231,10 @@
   .experience,
   .flow {
     padding: 64px 0;
+  }
+
+  .cases {
+    padding-bottom: 56px;
   }
 
   .areas {
