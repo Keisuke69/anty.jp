@@ -18,6 +18,7 @@ Anty Inc. **[TO CONFIRM: official English company name]** ("we") explains below 
 - Your current location is used to show where you are on the map and as the start point of a course.
 - When you create a course, the start, end and intermediate points (latitude and longitude) are sent through a relay server that we operate to the routing provider listed in section 3.
 - The relay server doesn't store locations or IP addresses. It records only the number of requests per day, country, mode (loop / point to point) and result, and the total daily usage. IP addresses are used momentarily, only to prevent an excessive number of requests in a short time.
+- The routing provider stores the points it receives for a short period (according to the provider, generally no longer than 24 hours) to count usage and investigate problems. Requests reach the provider from our relay server, so your IP address and any information that identifies you or your device are not sent to it.
 
 ### 2.2 Map display and place search
 
@@ -49,7 +50,7 @@ Anty Inc. **[TO CONFIRM: official English company name]** ("we") explains below 
 
 ### 2.6 Contacting us
 
-- If you email us, we use your email address, your message, and the app version and OS version added automatically to the message, to reply and to investigate problems. **[TO CONFIRM: retention period]**
+- If you email us, we use your email address, your message, and the app version, build number, OS version and device language added automatically to the message, to reply and to investigate problems. **[TO CONFIRM: retention period]**
 
 ### 2.7 Information stored on your device
 
@@ -61,7 +62,7 @@ For the purposes in section 2, we use the following services.
 
 | Provider | Location | Purpose | Information sent |
 | --- | --- | --- | --- |
-| Geoapify GmbH | Germany | Route calculation | Start, end and intermediate points |
+| Geoapify GmbH | Germany | Route calculation | Start, end and intermediate points (generally deleted within 24 hours) |
 | Cloudflare, Inc. | United States | Operating the relay server | The points above (in transit only, not stored); IP address (used momentarily for rate limiting) |
 | Apple Inc. | United States | Map display, place search | Map area viewed, search terms, locations |
 | Aptabase **[TO CONFIRM: legal entity and location]** | **[TO CONFIRM: data region (EU or US, chosen when the App Key is issued)]** | Usage statistics | Items in 2.3 |

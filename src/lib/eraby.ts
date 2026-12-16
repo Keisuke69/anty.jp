@@ -51,7 +51,7 @@ export const erabyText = {
     askHeading: "お問い合わせに書いていただきたいこと",
     askItems: ["起きたこと", "アプリのバージョン", "iPhone の機種と iOS のバージョン"],
     askNote:
-      "アプリの「設定」＞「お問い合わせ」から送ると、アプリのバージョンと iOS のバージョンが本文に自動で入ります。",
+      "アプリの「設定」＞「お問い合わせ」から送ると、アプリのバージョン、iOS のバージョン、端末の言語が本文に自動で入ります。",
     linksHeading: "規約",
     homeLinksHeading: "規約とサポート",
   },
@@ -80,7 +80,7 @@ export const erabyText = {
     askHeading: "What to include in your message",
     askItems: ["What happened", "The app version", "Your iPhone model and iOS version"],
     askNote:
-      'If you write to us from Settings > "Contact us" in the app, the app version and iOS version are added to the message automatically.',
+      'If you write to us from Settings > "Contact us" in the app, the app version, iOS version and device language are added to the message automatically.',
     linksHeading: "Terms",
     homeLinksHeading: "Terms and support",
   },
