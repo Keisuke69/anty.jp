@@ -17,6 +17,8 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 `master` に入ると、Cloudflare の Workers Builds がビルドして本番（`https://www.anty.jp`）へデプロイします。配信の設定は `wrangler.jsonc` にあり、`dist/` を静的アセットとして配信するだけの構成です。リダイレクトは `public/_redirects` に書きます。プルリクエストを作ると、同じく Workers Builds が `wrangler preview` でプレビューを作ります（`wrangler.jsonc` の `previews` がそのための設定です）。手元では `pnpm build` と `pnpm preview` で確認できます。
 
+Workers Builds は、GitHub の anty-inc 組織に入れた「Cloudflare Workers and Pages」アプリを通してこのリポジトリにつながっています。リポジトリのオーナーや名前を変えたときは、Cloudflare のダッシュボード（Worker `anty-jp` の Settings → Builds）でつなぎ直します。
+
 ## ページ構成
 
 | パス | 内容 | ファイル |
