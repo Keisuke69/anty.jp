@@ -22,9 +22,9 @@ Workers Builds は、GitHub の anty-inc 組織に入れた「Cloudflare Workers
 | タブ | ビルドコマンド | デプロイコマンド |
 | --- | --- | --- |
 | プロダクション | `pnpm build` | `npx wrangler deploy` |
-| プレビューのベース | `pnpm build` | `pnpm build && npx wrangler preview` |
+| プレビューのベース | `pnpm build` | `npx wrangler preview` |
 
-プレビューのビルドでは、ビルドコマンドの欄に入れた `pnpm build` が実行されませんでした。そのため、プレビューコマンドの中でビルドしています。`dist/` が作られないままデプロイに進むと、「`assets.directory` のディレクトリがない」というエラーで失敗します。
+プレビューのビルドでは、ダッシュボードに入れたビルドコマンドが実行されませんでした。`dist/` がないままデプロイに進むと、「`assets.directory` のディレクトリがない」というエラーで失敗します。そこで `wrangler.jsonc` の `build.command` にも `pnpm build` を書き、デプロイの直前に wrangler 自身がビルドするようにしています。
 
 ## ページ構成
 
