@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 ---
 
-Anty Inc. **[TO CONFIRM: official English company name]** ("we") explains below how information is handled in the running course app "Eraby" (the "App").
+Anty, Inc. ("we") explains below how information is handled in the running course app "Eraby" (the "App").
 
 ## 1. Our approach
 
@@ -32,7 +32,7 @@ Anty Inc. **[TO CONFIRM: official English company name]** ("we") explains below 
   - Course saved, GPX exported, run map opened (mode, distance band)
   - Information attached automatically: OS name and version, app version, time sent, and a temporary number that is regenerated each time the App starts
 - Locations (coordinates), search terms, addresses and course names are never sent.
-- No persistent user or device identifier and no advertising identifier is used. Aptabase states that it derives an anonymous value that changes daily from data such as the IP address at the time of receipt, uses it for counting, and does not store the IP address itself. **[TO CONFIRM: current wording of Aptabase's privacy policy]**
+- No persistent user or device identifier and no advertising identifier is used. Aptabase states that it derives an anonymous value that changes daily from data such as the IP address at the time of receipt, uses it for counting, and does not store the IP address itself.
 - You can turn this off at any time under Settings > "Share usage statistics" in the App. **[TO CONFIRM: whether on-by-default (opt-out) is acceptable, and whether prior consent is needed for users in the EU and similar regions]**
 
 ### 2.4 Crash and error reports
@@ -41,7 +41,8 @@ Anty Inc. **[TO CONFIRM: official English company name]** ("we") explains below 
   - The error and where it happened (stack trace), and the time
   - Device model, OS name and version, app version, and device state such as free memory
 - The App is configured not to include locations (coordinates), search terms or course names.
-- **[TO CONFIRM: whether Sentry's native SDK attaches a random per-installation identifier; if so, state it here. Whether we can write "IP addresses are not stored" after enabling "Prevent Storing of IP Addresses" in Sentry.]**
+- Reports of crashes carry a random identifier that the Sentry SDK creates for each installation of the App. It is used to group reports from the same installation and is not linked to your name or to any hardware identifier. It is deleted when you delete the App.
+- The App is configured not to include IP addresses in reports. **[TO CONFIRM: once the Sentry project is created, enable "Prevent Storing of IP Addresses" and remove this mark]**
 - **[TO CONFIRM: crash reports are currently not stopped by the "Share usage statistics" switch. Decide whether to make them stoppable or to state this here.]**
 
 ### 2.5 App updates
@@ -50,7 +51,7 @@ Anty Inc. **[TO CONFIRM: official English company name]** ("we") explains below 
 
 ### 2.6 Contacting us
 
-- If you email us, we use your email address, your message, and the app version, build number, OS version and device language added automatically to the message, to reply and to investigate problems. **[TO CONFIRM: retention period]**
+- If you email us, we use your email address, your message, and the app version, build number, OS version and device language added automatically to the message, to reply and to investigate problems. We keep these for as long as needed to reply and to investigate problems.
 
 ### 2.7 Information stored on your device
 
@@ -65,12 +66,11 @@ For the purposes in section 2, we use the following services.
 | Geoapify GmbH | Germany | Route calculation | Start, end and intermediate points (generally deleted within 24 hours) |
 | Cloudflare, Inc. | United States | Operating the relay server | The points above (in transit only, not stored); IP address (used momentarily for rate limiting) |
 | Apple Inc. | United States | Map display, place search | Map area viewed, search terms, locations |
-| Aptabase **[TO CONFIRM: legal entity and location]** | **[TO CONFIRM: data region (EU or US, chosen when the App Key is issued)]** | Usage statistics | Items in 2.3 |
-| Functional Software, Inc. (Sentry) | United States **[TO CONFIRM: data region]** | Crash and error reports | Items in 2.4 |
+| Technov Solutions SRL (Aptabase) | Romania **[TO CONFIRM: data region (EU [Germany] or United States, decided when the App Key is issued)]** | Usage statistics | Items in 2.3 |
+| Functional Software, Inc. (Sentry) | United States **[TO CONFIRM: data region, decided when the Sentry project is created]** | Crash and error reports | Items in 2.4 |
 | 650 Industries, Inc. (Expo) | United States | App update delivery | Items in 2.5 |
 
 - Route data is based on OpenStreetMap (© OpenStreetMap contributors).
-- **[TO CONFIRM: how the above is classified under Japan's Act on the Protection of Personal Information (third-party provision, entrustment, provision to a third party in a foreign country) and the statements required if applicable; whether Japan's external transmission rules under the Telecommunications Business Act apply.]**
 
 ## 4. Sharing with others
 
@@ -85,11 +85,12 @@ We keep the information we handle to a minimum and take measures such as encrypt
 - You can change location access at any time in your device's Settings. Without it, you can still create courses by choosing points on the map or by searching.
 - You can stop usage statistics in the App's Settings.
 - You can delete saved courses in the App.
-- To request access to, correction of or deletion of information we hold about you, contact us at the address in section 9. Because we don't collect information that identifies you when you use the App, we cannot extract a specific person's data from the usage statistics. **[TO CONFIRM: whether to add rights under GDPR, CCPA and similar laws; whether an EU representative is needed]**
+- To request access to, correction of or deletion of information we hold about you, contact us at the address in section 9. Because we don't collect information that identifies you when you use the App, we cannot extract a specific person's data from the usage statistics.
+- If the laws of the country or region where you live (such as the EU General Data Protection Regulation or the laws of the State of California) give you rights such as access, correction, deletion or objection to the handling of your information, you can exercise them by contacting us at the address in section 9. You may also have the right to lodge a complaint with the supervisory authority where you live.
 
 ## 7. Children
 
-The App is not directed primarily at children. **[TO CONFIRM: whether to set a minimum age; consistency with the App Store age rating]**
+The App is not directed primarily at children. It is not intended for children under 13.
 
 ## 8. Changes
 
@@ -97,6 +98,6 @@ We may revise this policy when necessary. We will announce important changes in 
 
 ## 9. Contact
 
-Anty Inc.
-**[TO CONFIRM: address, person responsible for personal information]**
-Email: support@anty.jp **[TO CONFIRM: placeholder address]**
+Anty, Inc.
+7F Cross Gate, 1-101-1 Sakuragicho, Naka-ku, Yokohama, Kanagawa, Japan
+Email: support@anty.jp

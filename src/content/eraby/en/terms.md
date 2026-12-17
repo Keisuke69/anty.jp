@@ -2,7 +2,7 @@
 title: "Terms of Use"
 ---
 
-These Terms of Use (the "Terms") set out the conditions for using the running course app "Eraby" (the "App") provided by Anty Inc. **[TO CONFIRM: official English company name]** ("we"). By using the App, you agree to these Terms. **[TO CONFIRM: how consent is obtained. Using custom terms instead of Apple's standard EULA requires registering them in App Store Connect.]**
+These Terms of Use (the "Terms") set out the conditions for using the running course app "Eraby" (the "App") provided by Anty, Inc. ("we"). You use the App after agreeing to these Terms when you first open it. **[TO CONFIRM: the consent screen at first launch is not implemented yet (#43). Remove this mark once it is.]**
 
 ## 1. What the App does
 
@@ -19,7 +19,8 @@ These Terms of Use (the "Terms") set out the conditions for using the running co
 
 ## 3. Conditions of use
 
-- The App is free to use. You are responsible for any data charges. **[TO CONFIRM: whether to add wording in anticipation of a future paid feature]**
+- The App is free to use. You are responsible for any data charges.
+- We may offer some features for a fee in the future. If we do, we will present the conditions when we offer them.
 - To keep the service stable, we may limit the number of courses you can create per day or temporarily suspend course generation.
 - Creating courses requires a network connection. Viewing saved courses and exporting GPX files work without one (displaying the base map may require a connection).
 
@@ -37,7 +38,7 @@ You must not:
 
 - Routes are calculated by Geoapify's service and are based on OpenStreetMap data (Powered by Geoapify / © OpenStreetMap contributors). OpenStreetMap data is available under the Open Database License.
 - The base map is the map provided by your device's operating system (Apple Maps on iOS).
-- If you publish or redistribute an exported GPX file, keep the attribution contained in the file. **[TO CONFIRM: whether this is the appropriate requirement on users in light of the ODbL and Geoapify's terms]**
+- If you publish or redistribute an exported GPX file, keep the attribution contained in the file.
 
 ## 6. Intellectual property
 
@@ -46,9 +47,9 @@ Rights in the App belong to us or to the rightful owners. You may freely use the
 ## 7. Disclaimer and limitation of liability
 
 - We provide the App as is and make no warranty of fitness for a particular purpose, accuracy, continuous availability or otherwise.
-- We are not liable for damage you incur from using the App (including running or walking a generated course), except in cases of our willful misconduct or gross negligence.
-- Even where we are liable, except in cases of our willful misconduct or gross negligence, our liability is limited to direct damage that would ordinarily arise.
-- **[TO CONFIRM: validity and wording of the disclaimer under Japan's Consumer Contract Act; mandatory consumer laws that apply to users abroad; whether to set a cap on damages]**
+- We are not liable for damage you incur from using the App (including running or walking a generated course), except in cases of our willful misconduct or negligence.
+- Where we are negligent (other than grossly negligent), our liability is limited to direct damage that would ordinarily arise.
+- This section applies to the extent permitted by law. It does not limit any rights you have under the consumer protection laws of the country or region where you live.
 
 ## 8. Changes to and termination of the service
 
@@ -60,13 +61,13 @@ Information about you is handled in accordance with our separate Privacy Policy.
 
 ## 10. Changes to the Terms
 
-We may change these Terms when necessary. The revised Terms take effect when they are posted in the App or on our website. **[TO CONFIRM: whether to follow the requirements for changing standard terms under Japan's Civil Code (method and timing of notice)]**
+We may change these Terms when necessary. The revised Terms take effect when they are posted in the App or on our website.
 
 ## 11. Governing law and jurisdiction
 
-These Terms are governed by the laws of Japan. Disputes relating to the App are subject to the exclusive jurisdiction in the first instance of **[TO CONFIRM: e.g. the Tokyo District Court, or the court with jurisdiction over our head office]**. **[TO CONFIRM: enforceability for consumers abroad]**
+These Terms are governed by the laws of Japan. Disputes relating to the App are subject to the exclusive jurisdiction in the first instance of the court with jurisdiction over the location of our head office. This does not limit any rights you have under the consumer protection laws of the country or region where you live.
 
 ## 12. Contact
 
-Anty Inc.
-Email: support@anty.jp **[TO CONFIRM: placeholder address]**
+Anty, Inc.
+Email: support@anty.jp
