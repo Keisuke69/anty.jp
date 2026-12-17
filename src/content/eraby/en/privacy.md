@@ -30,10 +30,10 @@ Anty, Inc. ("we") explains below how information is handled in the running route
   - App opened (display language, distance unit)
   - Route creation started / succeeded / failed (mode [loop / point to point], distance band [under 3 km, 3–5 km, 5–10 km, 10–20 km, 20 km or more], number of options created, type of failure)
   - Route saved, GPX exported, run map opened (mode, distance band)
-  - Information attached automatically: OS name and version, app version, time sent, and a temporary number that is regenerated each time the App starts
+  - Information attached automatically: OS name and version, app version, time sent, and a temporary number that is regenerated each time the App starts and after one hour without activity
 - Locations (coordinates), search terms, addresses and route names are never sent.
 - No persistent user or device identifier and no advertising identifier is used. Aptabase states that it derives an anonymous value that changes daily from data such as the IP address at the time of receipt, uses it for counting, and does not store the IP address itself.
-- You can turn this off at any time under Settings > "Share usage statistics" in the App. **[TO CONFIRM: whether on-by-default (opt-out) is acceptable, and whether prior consent is needed for users in the EU and similar regions]**
+- This is on by default. The App tells you so on the screen shown at first launch, and you can turn it off at any time under Settings > "Share usage statistics" in the App.
 
 ### 2.4 Crash and error reports
 
