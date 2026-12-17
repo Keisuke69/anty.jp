@@ -2,7 +2,7 @@
 title: "Terms of Use"
 ---
 
-These Terms of Use (the "Terms") set out the conditions for using the running course app "Eraby" (the "App") provided by Anty, Inc. ("we"). You use the App after agreeing to these Terms when you first open it. **[TO CONFIRM: the consent screen at first launch is not implemented yet (#43). Remove this mark once it is.]**
+These Terms of Use (the "Terms") set out the conditions for using the running course app "Eraby" (the "App") provided by Anty, Inc. ("we"). You use the App after agreeing to these Terms when you first open it.
 
 ## 1. What the App does
 
