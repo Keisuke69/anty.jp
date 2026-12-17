@@ -14,11 +14,9 @@ interface Props {
   ogImageAlt?: string;
   // ページを表示したときにGA4へ送るイベント名（送信完了ページの generate_lead）
   gaEvent?: string;
-  // 英語のページ（/eraby/en/ 以下）だけ "en" を渡す
-  lang?: "ja" | "en";
 }
 
-const { title, description, path, noindex, ogImage, ogImageAlt, gaEvent, lang = "ja" } = Astro.props;
+const { title, description, path, noindex, ogImage, ogImageAlt, gaEvent } = Astro.props;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -60,13 +58,13 @@ const organizationJsonLd = {
 const enableAnalytics = import.meta.env.PROD && Boolean(site.gaId);
 ---
 
-<html lang={lang}>
+<html lang="ja">
   <head>
-    <BaseHead {title} {description} {path} {noindex} {ogImage} {ogImageAlt} {lang} />
+    <BaseHead {title} {description} {path} {noindex} {ogImage} {ogImageAlt} />
     <slot name="head" />
   </head>
   <body>
-    <a class="skipLink" href="#main">{lang === "en" ? "Skip to content" : "本文へスキップ"}</a>
+    <a class="skipLink" href="#main">本文へスキップ</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />

@@ -40,7 +40,6 @@ Workers Builds は、GitHub の anty-inc 組織に入れた「Cloudflare Workers
 | `/contact/thanks/` | 送信完了（noindex） | `src/pages/contact/thanks.astro` |
 | `/journal/` | 読みもの（記事一覧） | `src/pages/journal/index.astro` |
 | `/journal/<記事>/` | 読みものの記事 | `src/pages/journal/[slug].astro`、本文は `src/content/journal/*.md` |
-| `/eraby/` `/eraby/terms/` `/eraby/privacy/` `/eraby/support/` と、その英語版 `/eraby/en/…` | アプリ「Eraby」の仮のトップ、利用規約、プライバシーポリシー、サポート | `src/pages/eraby/[...path].astro`、規約類の本文は `src/content/eraby/<ja\|en>/*.md` |
 
 お問い合わせの3ページは、本体を `src/components/ContactBody.astro` にまとめています。事業別の2ページは「お問い合わせ種別」を選択済みで開き、文面とチェックリストだけが変わります。出し分けを URL パラメータと JavaScript ではなく静的なページで行っているのは、クライアント側の JavaScript を増やさないためです。
 
@@ -130,16 +129,6 @@ publishedAt: 2026-11-28
 | `draft` | `true` の間は本番ビルドに出ません（`pnpm dev` では見えます）。省略すると `false` |
 
 項目の定義は `src/content.config.ts`、カテゴリの表示名と記事末尾の導線は `src/lib/journal.ts`、本文のスタイルは `src/styles/journal.module.css` にあります。
-
-### アプリ「Eraby」のページ
-
-`/eraby/` 以下の8ページは、アプリの設定画面と App Store Connect から開かれます。**URL はアプリに組み込み済みなので変えません。**
-
-- 利用規約とプライバシーポリシーの本文は、アプリのリポジトリ `anty-inc/route-designer` の `docs/legal/` が正です（日本語が正、英語は内容をそろえたもの）。直すときは先にそちらを直し、冒頭の3つ（題、下書きの注記、最終更新日の行）を除いた本文を `src/content/eraby/<ja|en>/<terms|privacy>.md` へ写します。こちらだけを直さないでください。
-- トップとサポートの文言は `src/lib/eraby.ts`、問い合わせ先のメールアドレスは `src/site-config.ts` の `eraby.supportEmail` にあります（アプリ側の値と合わせます）。
-- `src/site-config.ts` の `eraby.published` が `false` の間は、8ページとも noindex にしてサイトマップから外し、冒頭に「公開前の下書き」の帯を出します。
-- 公開するときは、本文から【要確認】（英語版は `[TO CONFIRM]`）を消し、各ファイルの frontmatter に `updatedAt: 2027-01-15` の形で最終更新日を入れてから、`eraby.published` を `true` にします。印か日付が残っていると、ビルドが失敗します。
-- 英語のページも、ヘッダーとフッターはサイト共通の日本語のものです。
 
 ## SEO
 

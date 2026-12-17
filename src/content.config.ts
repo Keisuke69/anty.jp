@@ -19,15 +19,4 @@ const journal = defineCollection({
   }),
 });
 
-// アプリ「Eraby」の利用規約とプライバシーポリシー（/eraby/ 以下）。
-// 正は route-designer リポジトリの docs/legal/。本文はそこから写す（README を参照）。
-const eraby = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/eraby" }),
-  schema: z.object({
-    title: z.string(),
-    // 最終更新日。公開日が決まったら入れる。
-    updatedAt: z.coerce.date().optional(),
-  }),
-});
-
-export const collections = { journal, eraby };
+export const collections = { journal };
