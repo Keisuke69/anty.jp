@@ -7,6 +7,12 @@
 	// プルリクエストのプレビュー（Workers Builds が本番以外のブランチで `wrangler preview` を実行する）に必要。
 	// 中身は空でよい。assets などの設定は最上位のものがそのまま使われる。
 	"previews": {},
+	// デプロイの前に wrangler 自身がサイトをビルドする。
+	// Workers Builds のプレビューでは、ダッシュボードに入れたビルドコマンドが実行されず、
+	// dist/ がないまま `wrangler preview` に進んで失敗したため。
+	"build": {
+		"command": "pnpm build"
+	},
 	"assets": {
 		"directory": "./dist",
 		"not_found_handling": "404-page"

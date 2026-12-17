@@ -17,6 +17,15 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 `master` に入ると、Cloudflare の Workers Builds がビルドして本番（`https://www.anty.jp`）へデプロイします。配信の設定は `wrangler.jsonc` にあり、`dist/` を静的アセットとして配信するだけの構成です。リダイレクトは `public/_redirects` に書きます。プルリクエストを作ると、同じく Workers Builds が `wrangler preview` でプレビューを作ります（`wrangler.jsonc` の `previews` がそのための設定です）。手元では `pnpm build` と `pnpm preview` で確認できます。
 
+Workers Builds は、GitHub の anty-inc 組織に入れた「Cloudflare Workers and Pages」アプリを通してこのリポジトリにつながっています。リポジトリのオーナーや名前を変えたときは、Cloudflare のダッシュボード（Worker `anty-jp` の Settings → Builds）でつなぎ直します。つなぎ直すとビルドの設定が空に戻るので、入れ直します。設定は「プロダクション」と「プレビューのベース」の2つのタブに分かれています。
+
+| タブ | ビルドコマンド | デプロイコマンド |
+| --- | --- | --- |
+| プロダクション | `pnpm build` | `npx wrangler deploy` |
+| プレビューのベース | `pnpm build` | `npx wrangler preview` |
+
+プレビューのビルドでは、ダッシュボードに入れたビルドコマンドが実行されませんでした。`dist/` がないままデプロイに進むと、「`assets.directory` のディレクトリがない」というエラーで失敗します。そこで `wrangler.jsonc` の `build.command` にも `pnpm build` を書き、デプロイの直前に wrangler 自身がビルドするようにしています。
+
 ## ページ構成
 
 | パス | 内容 | ファイル |
