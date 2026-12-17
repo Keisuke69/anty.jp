@@ -17,7 +17,14 @@ pnpm preview # dist/ をローカルで配信して確認する
 
 `master` に入ると、Cloudflare の Workers Builds がビルドして本番（`https://www.anty.jp`）へデプロイします。配信の設定は `wrangler.jsonc` にあり、`dist/` を静的アセットとして配信するだけの構成です。リダイレクトは `public/_redirects` に書きます。プルリクエストを作ると、同じく Workers Builds が `wrangler preview` でプレビューを作ります（`wrangler.jsonc` の `previews` がそのための設定です）。手元では `pnpm build` と `pnpm preview` で確認できます。
 
-Workers Builds は、GitHub の anty-inc 組織に入れた「Cloudflare Workers and Pages」アプリを通してこのリポジトリにつながっています。リポジトリのオーナーや名前を変えたときは、Cloudflare のダッシュボード（Worker `anty-jp` の Settings → Builds）でつなぎ直します。
+Workers Builds は、GitHub の anty-inc 組織に入れた「Cloudflare Workers and Pages」アプリを通してこのリポジトリにつながっています。リポジトリのオーナーや名前を変えたときは、Cloudflare のダッシュボード（Worker `anty-jp` の Settings → Builds）でつなぎ直します。つなぎ直すとビルドの設定が空に戻るので、入れ直します。設定は「プロダクション」と「プレビューのベース」の2つのタブに分かれています。
+
+| タブ | ビルドコマンド | デプロイコマンド |
+| --- | --- | --- |
+| プロダクション | `pnpm build` | `npx wrangler deploy` |
+| プレビューのベース | `pnpm build` | `npx wrangler preview` |
+
+ビルドコマンドが空だと `dist/` が作られず、デプロイが「`assets.directory` のディレクトリがない」というエラーで失敗します。失敗したビルドをダッシュボードからやり直しても、設定の変更は反映されません。新しく push して確かめます。
 
 ## ページ構成
 
