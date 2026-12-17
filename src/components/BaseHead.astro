@@ -11,6 +11,7 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
+  lang?: "ja" | "en";
 }
 
 const {
@@ -20,10 +21,15 @@ const {
   noindex = false,
   ogImage: ogImagePath = "/images/og-image.jpg",
   ogImageAlt = "金の花座にコットンパールを据えた、Antyのアシンメトリーな耳飾り",
+  lang = "ja",
 } = Astro.props;
 
 const defaultTitle = `${site.shortName}｜${site.tagline}｜${site.name}`;
-const fullTitle = title ? `${title}｜${site.name}` : defaultTitle;
+const fullTitle = !title
+  ? defaultTitle
+  : lang === "en"
+    ? `${title} | ${site.nameEn}`
+    : `${title}｜${site.name}`;
 const canonical = path ? new URL(path, site.url).href : null;
 const ogImage = new URL(ogImagePath, site.url).href;
 ---
@@ -45,7 +51,7 @@ const ogImage = new URL(ogImagePath, site.url).href;
 <meta property="og:description" content={description} />
 {canonical && <meta property="og:url" content={canonical} />}
 <meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale" content={lang === "en" ? "en_US" : "ja_JP"} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />

@@ -69,6 +69,16 @@ export const site = {
   ],
 };
 
+// アプリ「Eraby」の規約類のページ（/eraby/ 以下）。URL はアプリと App Store Connect に登録済みなので変えない。
+export const eraby = {
+  name: "Eraby",
+  // アプリの問い合わせ先（アプリ側の値は route-designer の src/config/links.ts）
+  supportEmail: "support@anty.jp",
+  // false の間は /eraby/ 以下を noindex にしてサイトマップから外し、下書きの帯を出す。
+  // 本文に【要確認】（[TO CONFIRM]）が残ったまま、または最終更新日が空のまま true にすると、ビルドが失敗する。
+  published: false,
+};
+
 // フォーム運用中かどうか。表示の切り替えはすべてこのフラグを見る。
 export const contactFormEnabled = Boolean(site.contactFormAction);
 
