@@ -47,7 +47,13 @@ Anty, Inc. ("we") explains below how information is handled in the running cours
 
 ### 2.5 App updates
 
-- When the App starts, it connects to Expo's update servers (section 3) to check for updates. Technical information such as the app version is sent. **[TO CONFIRM: what expo-updates sends (whether it includes a per-installation identifier), and whether the public release keeps using EAS Update]**
+- To deliver bug fixes and similar changes, the App connects to Expo's update servers (section 3) when it starts and checks for updates. If there is an update, the App downloads it and uses it from the next start.
+- The following information is sent:
+  - A random identifier created for each installation of the App. It is not tied to your name or to any hardware number, and it is removed when you delete the App.
+  - The operating system, the app version, the ID of the update in use, and the name of the update channel
+  - The IDs of updates that failed to start, and the text of the error if the App could not start the previous time (up to 1,024 characters)
+- The connection also exposes your IP address to Expo. Expo states that it stores the identifier and the IP address with each request record, and uses them to count the installations that received an update, to measure usage, and to decide which installations receive an update during a gradual rollout. Expo also states that it deletes the error text after three days, and that it does not use this information for advertising or combine it with information from other apps.
+- This connection is made regardless of the "Share usage statistics" setting. It cannot be turned off in the App.
 
 ### 2.6 Contacting us
 
